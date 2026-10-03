@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ArubaCam.com | See Aruba Live</title>
+
+<meta name="description" content="ArubaCam.com helps you see Aruba right now. Explore live Aruba webcams, beaches, weather, cruise information, attractions and island resources.">
+
+<meta name="keywords" content="Aruba webcam, Aruba live cam, Aruba beach cam, Eagle Beach webcam, Palm Beach Aruba webcam, Aruba live, Aruba weather, Aruba cruise ships, Aruba beaches">
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="ArubaCam.com | See Aruba Live">
+<meta property="og:description" content="Live cameras, beaches, weather, cruise information and more from Aruba.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arubacam.com/">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4fbff;
+    color:#15324a;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* TOP LIVE BAR */
+
+.livebar{
+    background:#052f46;
+    color:white;
+    padding:10px 18px;
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.live-dot{
+    color:#ff4545;
+}
+
+/* NAV */
+
+nav{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 6%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:900;
+    color:#007fa8;
+}
+
+.logo span{
+    color:#f4a900;
+}
+
+.navlinks{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.navlinks a{
+    color:#16415b;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+    min-height:610px;
+    background:
+    linear-gradient(rgba(0,44,68,.35),rgba(0,44,68,.65)),
+    url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=85")
+    center/cover no-repeat;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:50px 20px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero-badge{
+    display:inline-block;
+    background:#e9272d;
+    padding:8px 18px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:72px;
+    line-height:1;
+    text-shadow:0 4px 15px rgba(0,0,0,.35);
+}
+
+.hero h2{
+    font-size:30px;
+    margin-top:14px;
+}
+
+.hero p{
+    font-size:19px;
+    margin:18px auto 28px;
+    max-width:720px;
+}
+
+.main-button{
+    display:inline-block;
+    background:#ffd447;
+    color:#14364a;
+    padding:16px 30px;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:900;
+    margin:5px;
+}
+
+.secondary-button{
+    display:inline-block;
+    background:white;
+    color:#007fa8;
+    padding:16px 30px;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:900;
+    margin:5px;
+}
+
+/* SECTIONS */
+
+section{
+    padding:65px 6%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title h2{
+    font-size:38px;
+    color:#073f5c;
+}
+
+.section-title p{
+    max-width:760px;
+    margin:8px auto;
+    color:#557383;
+}
+
+/* LIVE DASHBOARD */
+
+.dashboard{
+    background:#073f5c;
+    color:white;
+}
+
+.dashboard .section-title h2,
+.dashboard .section-title p{
+    color:white;
+}
+
+.status-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:18px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.status{
+    background:rgba(255,255,255,.11);
+    padding:25px;
+    border-radius:14px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.2);
+}
+
+.status .icon{
+    font-size:32px;
+}
+
+.status strong{
+    display:block;
+    font-size:22px;
+    margin-top:6px;
+}
+
+.status small{
+    color:#cce8f3;
+}
+
+/* CAMERAS */
+
+.camera-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:22px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.camera{
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.09);
+    transition:.2s;
+}
+
+.camera:hover{
+    transform:translateY(-4px);
+}
+
+.camera-image{
+    height:180px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:58px;
+    color:white;
+    background:linear-gradient(135deg,#00a8cc,#006a91);
+    position:relative;
+}
+
+.camera-image.beach{
+    background:linear-gradient(135deg,#28c5d8,#007fa8);
+}
+
+.camera-image.sunset{
+    background:linear-gradient(135deg,#ffb347,#e95b47);
+}
+
+.camera-image.palm{
+    background:linear-gradient(135deg,#23b574,#008b72);
+}
+
+.live-label{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:#e9272d;
+    color:white;
+    padding:5px 10px;
+    border-radius:5px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.camera-body{
+    padding:20px;
+}
+
+.camera-body h3{
+    color:#073f5c;
+    margin-bottom:5px;
+}
+
+.camera-body p{
+    color:#607985;
+    min-height:48px;
+}
+
+.watch{
+    display:block;
+    margin-top:15px;
+    text-align:center;
+    background:#007fa8;
+    color:white;
+    padding:12px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+.watch:hover{
+    background:#005f7d;
+}
+
+/* MAP */
+
+.map-section{
+    background:#eaf8fc;
+}
+
+.map-wrap{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    padding:12px;
+    border-radius:15px;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+.map-wrap iframe{
+    width:100%;
+    height:450px;
+    border:0;
+    border-radius:10px;
+}
+
+/* EXPLORE */
+
+.explore-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:18px;
+    max-width:1150px;
+    margin:auto;
+}
+
+.explore-card{
+    background:white;
+    padding:27px 18px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+}
+
+.explore-card .emoji{
+    font-size:38px;
+}
+
+.explore-card h3{
+    margin:8px 0;
+    color:#073f5c;
+}
+
+.explore-card a{
+    color:#007fa8;
+    font-weight:bold;
+}
+
+/* CRUISE */
+
+.cruise{
+    background:#062f47;
+    color:white;
+}
+
+.cruise-box{
+    max-width:950px;
+    margin:auto;
+    text-align:center;
+    background:rgba(255,255,255,.1);
+    padding:35px;
+    border-radius:16px;
+}
+
+.cruise h2{
+    font-size:36px;
+}
+
+.cruise p{
+    margin:12px 0 22px;
+}
+
+.cruise a{
+    display:inline-block;
+    padding:14px 24px;
+    background:#ffd447;
+    color:#17394c;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+/* OFFICIAL SOURCES */
+
+.resources{
+    background:white;
+}
+
+.resource-grid{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+}
+
+.resource{
+    border:1px solid #dbe8ed;
+    border-radius:12px;
+    padding:22px;
+}
+
+.resource h3{
+    color:#073f5c;
+}
+
+.resource a{
+    display:inline-block;
+    margin-top:12px;
+    color:#007fa8;
+    font-weight:bold;
+}
+
+/* SEARCH */
+
+.searchbox{
+    max-width:800px;
+    margin:30px auto 0;
+    display:flex;
+    background:white;
+    padding:7px;
+    border-radius:9px;
+}
+
+.searchbox input{
+    flex:1;
+    padding:15px;
+    border:0;
+    outline:0;
+    font-size:16px;
+}
+
+.searchbox button{
+    border:0;
+    background:#ffd447;
+    padding:0 24px;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* DISCLAIMER */
+
+.disclaimer{
+    max-width:1000px;
+    margin:auto;
+    font-size:13px;
+    color:#61727b;
+    text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+    background:#032638;
+    color:#d6e9f0;
+    padding:35px 6%;
+    text-align:center;
+}
+
+footer .brand{
+    color:white;
+    font-size:26px;
+    font-weight:bold;
+}
+
+footer p{
+    margin-top:8px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero h2{
+        font-size:24px;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .navlinks{
+        display:none;
+    }
+
+    .searchbox{
+        display:block;
+    }
+
+    .searchbox button{
+        width:100%;
+        padding:14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LIVE TOP BAR -->
+
+<div class="livebar">
+
+<div>
+<span class="live-dot">●</span>
+ARUBA LIVE
+</div>
+
+<div>
+🕒 Aruba Time:
+<span id="arubaTime">Loading...</span>
+</div>
+
+<div>
+🌡️
+<span id="temperature">Loading weather...</span>
+</div>
+
+<div>
+💨
+<span id="wind">Loading...</span>
+</div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+Aruba<span>Cam</span>.com
+</div>
+
+<div class="navlinks">
+<a href="#live">LIVE CAMS</a>
+<a href="#now">ARUBA NOW</a>
+<a href="#map">MAP</a>
+<a href="#explore">EXPLORE</a>
+<a href="#cruise">CRUISE SHIPS</a>
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+🔴 SEE ARUBA RIGHT NOW
+</div>
+
+<h1>ARUBACAM.COM</h1>
+
+<h2>SEE ARUBA LIVE</h2>
+
+<p>
+Beaches. Ocean. Weather. Sunsets. Cruise ships.
+Explore Aruba from anywhere in the world.
+</p>
+
+<a class="main-button" href="#live">
+WATCH LIVE CAMS
+</a>
+
+<a class="secondary-button" href="#map">
+EXPLORE ARUBA
+</a>
+
+<div class="searchbox">
+
+<input
+id="arubaSearch"
+type="text"
+placeholder="Search Aruba beaches, restaurants, attractions..."
+>
+
+<button onclick="searchAruba()">
+SEARCH
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- ARUBA NOW -->
+
+<section class="dashboard" id="now">
+
+<div class="section-title">
+
+<h2>🌴 ARUBA RIGHT NOW</h2>
+
+<p>
+A quick live snapshot of Aruba.
+</p>
+
+</div>
+
+<div class="status-grid">
+
+<div class="status">
+
+<div class="icon">🕒</div>
+
+<strong id="dashboardTime">
+Loading...
+</strong>
+
+<small>Current Aruba Time</small>
+
+</div>
+
+
+<div class="status">
+
+<div class="icon">🌡️</div>
+
+<strong id="dashboardTemp">
+Loading...
+</strong>
+
+<small>Current Temperature</small>
+
+</div>
+
+
+<div class="status">
+
+<div class="icon">💨</div>
+
+<strong id="dashboardWind">
+Loading...
+</strong>
+
+<small>Current Wind</small>
+
+</div>
+
+
+<div class="status">
+
+<div class="icon">🌅</div>
+
+<strong id="sunset">
+Loading...
+</strong>
+
+<small>Today's Sunset</small>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LIVE CAMERAS -->
+
+<section id="live">
+
+<div class="section-title">
+
+<h2>🔴 LIVE FROM ARUBA</h2>
+
+<p>
+Watch Aruba through authorized live-camera providers.
+Camera availability is controlled by each camera operator.
+</p>
+
+</div>
+
+
+<div class="camera-grid">
+
+
+<!-- OFFICIAL ARUBA DIRECTORY -->
+
+<div class="camera">
+
+<div class="camera-image beach">
+
+<span class="live-label">LIVE CAMS</span>
+
+🏝️
+
+</div>
+
+<div class="camera-body">
+
+<h3>Official Aruba Webcam Directory</h3>
+
+<p>
+Access Aruba's official tourism directory of island webcams.
+</p>
+
+<a
+class="watch"
+href="https://www.aruba.com/us/live-webcams-and-channels"
+target="_blank"
+rel="noopener">
+WATCH CAMERAS →
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BUCUTI -->
+
+<div class="camera">
+
+<div class="camera-image sunset">
+
+<span class="live-label">LIVE</span>
+
+🌊
+
+</div>
+
+<div class="camera-body">
+
+<h3>Eagle Beach</h3>
+
+<p>
+Live views from Bucuti & Tara on Aruba's famous Eagle Beach.
+</p>
+
+<a
+class="watch"
+href="https://www.earthcam.com/cams/aruba/eaglebeach/"
+target="_blank"
+rel="noopener">
+WATCH LIVE →
+</a>
+
+</div>
+
+</div>
+
+
+<!-- PLAYA LINDA -->
+
+<div class="camera">
+
+<div class="camera-image palm">
+
+<span class="live-label">LIVE</span>
+
+🌴
+
+</div>
+
+<div class="camera-body">
+
+<h3>Playa Linda</h3>
+
+<p>
+Live Pool Deck and Beach/Ocean cameras from Playa Linda Beach Resort.
+</p>
+
+<a
+class="watch"
+href="https://www.playalinda.com/webcams/"
+target="_blank"
+rel="noopener">
+WATCH LIVE →
+</a>
+
+</div>
+
+</div>
+
+
+<!-- PALM BEACH -->
+
+<div class="camera">
+
+<div class="camera-image beach">
+
+<span class="live-label">CAM DIRECTORY</span>
+
+☀️
+
+</div>
+
+<div class="camera-body">
+
+<h3>Palm Beach</h3>
+
+<p>
+Find current Palm Beach and resort-area live views through Aruba's official webcam directory.
+</p>
+
+<a
+class="watch"
+href="https://www.aruba.com/us/live-webcams-and-channels"
+target="_blank"
+rel="noopener">
+VIEW LIVE OPTIONS →
+</a>
+
+</div>
+
+</div>
+
+
+<!-- COSTA LINDA -->
+
+<div class="camera">
+
+<div class="camera-image sunset">
+
+<span class="live-label">CAM DIRECTORY</span>
+
+🏖️
+
+</div>
+
+<div class="camera-body">
+
+<h3>Costa Linda / Eagle Beach</h3>
+
+<p>
+Access the Costa Linda sea-view and Eagle Beach camera through Aruba's tourism directory.
+</p>
+
+<a
+class="watch"
+href="https://www.aruba.com/us/live-webcams-and-channels"
+target="_blank"
+rel="noopener">
+VIEW CAMERA →
+</a>
+
+</div>
+
+</div>
+
+
+<!-- AMSTERDAM MANOR -->
+
+<div class="camera">
+
+<div class="camera-image palm">
+
+<span class="live-label">CAM DIRECTORY</span>
+
+🌅
+
+</div>
+
+<div class="camera-body">
+
+<h3>Amsterdam Manor</h3>
+
+<p>
+Watch for beach conditions, palm trees and Aruba sunsets.
+</p>
+
+<a
+class="watch"
+href="https://www.aruba.com/us/live-webcams-and-channels"
+target="_blank"
+rel="noopener">
+VIEW CAMERA →
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MAP -->
+
+<section class="map-section" id="map">
+
+<div class="section-title">
+
+<h2>📍 EXPLORE ARUBA</h2>
+
+<p>
+Move around the island and discover beaches, resorts,
+restaurants and attractions.
+</p>
+
+</div>
+
+
+<div class="map-wrap">
+
+<iframe
+title="Map of Aruba"
+loading="lazy"
+src="https://www.openstreetmap.org/export/embed.html?bbox=-70.10%2C12.40%2C-69.80%2C12.65&layer=mapnik">
+</iframe>
+
+</div>
+
+</section>
+
+
+<!-- EXPLORE -->
+
+<section id="explore">
+
+<div class="section-title">
+
+<h2>DISCOVER ARUBA</h2>
+
+<p>
+ArubaCam is more than cameras. Use it as your starting point
+for exploring the island.
+</p>
+
+</div>
+
+
+<div class="explore-grid">
+
+<div class="explore-card">
+<div class="emoji">🏖️</div>
+<h3>Beaches</h3>
+<a href="https://www.aruba.com/us/things-to-do/beaches-and-coves"
+target="_blank" rel="noopener">
+Explore Beaches →
+</a>
+</div>
+
+
+<div class="explore-card">
+<div class="emoji">🍽️</div>
+<h3>Restaurants</h3>
+<a href="https://www.google.com/maps/search/restaurants+Aruba"
+target="_blank" rel="noopener">
+Find Restaurants →
+</a>
+</div>
+
+
+<div class="explore-card">
+<div class="emoji">🏨</div>
+<h3>Hotels & Resorts</h3>
+<a href="https://www.google.com/maps/search/hotels+resorts+Aruba"
+target="_blank" rel="noopener">
+Find Hotels →
+</a>
+</div>
+
+
+<div class="explore-card">
+<div class="emoji">🎰</div>
+<h3>Casinos & Nightlife</h3>
+<a href="https://www.google.com/maps/search/casinos+nightlife+Aruba"
+target="_blank" rel="noopener">
+Explore →
+</a>
+</div>
+
+
+<div class="explore-card">
+<div class="emoji">🤿</div>
+<h3>Snorkeling & Diving</h3>
+<a href="https://www.google.com/maps/search/snorkeling+diving+Aruba"
+target="_blank" rel="noopener">
+Explore →
+</a>
+</div>
+
+
+<div class="explore-card">
+<div class="emoji">🌵</div>
+<h3>Nature & Outdoors</h3>
+<a href="https://www.aruba.com/us/why-aruba/adventure"
+target="_blank" rel="noopener">
+Explore →
+</a>
+</div>
+
+
+<div class="explore-card">
+<div class="emoji">🛍️</div>
+<h3>Shopping</h3>
+<a href="https://www.google.com/maps/search/shopping+Aruba"
+target="_blank" rel="noopener">
+Find Shopping →
+</a>
+</div>
+
+
+<div class="explore-card">
+<div class="emoji">🎉</div>
+<h3>Events</h3>
+<a href="https://www.aruba.com/us/calendar-lite"
+target="_blank" rel="noopener">
+See Events →
+</a>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CRUISE SHIPS -->
+
+<section class="cruise" id="cruise">
+
+<div class="cruise-box">
+
+<h2>🚢 ARUBA CRUISE WATCH</h2>
+
+<p>
+See current Aruba port information and official cruise ship schedules.
+Great for visitors who want to know what ships are arriving in Oranjestad.
+</p>
+
+<a
+href="https://www.arubaports.com/main/cruiseship-schedules/"
+target="_blank"
+rel="noopener">
+VIEW OFFICIAL CRUISE SCHEDULE
+</a>
+
+<br><br>
+
+<a
+href="https://www.arubaports.com/main/"
+target="_blank"
+rel="noopener">
+VIEW PORT ARRIVALS & DEPARTURES
+</a>
+
+</div>
+
+</section>
+
+
+<!-- OFFICIAL RESOURCES -->
+
+<section class="resources">
+
+<div class="section-title">
+
+<h2>OFFICIAL ARUBA RESOURCES</h2>
+
+<p>
+Quick access to trusted island information.
+</p>
+
+</div>
+
+
+<div class="resource-grid">
+
+<div class="resource">
+
+<h3>🇦🇼 Aruba Tourism</h3>
+
+<p>
+Official Aruba travel and tourism information.
+</p>
+
+<a
+href="https://www.aruba.com/us"
+target="_blank"
+rel="noopener">
+VISIT →
+</a>
+
+</div>
+
+
+<div class="resource">
+
+<h3>📷 Live Webcams</h3>
+
+<p>
+Official Aruba tourism webcam directory.
+</p>
+
+<a
+href="https://www.aruba.com/us/live-webcams-and-channels"
+target="_blank"
+rel="noopener">
+WATCH →
+</a>
+
+</div>
+
+
+<div class="resource">
+
+<h3>🚢 Aruba Ports</h3>
+
+<p>
+Port information, vessel traffic and cruise schedules.
+</p>
+
+<a
+href="https://www.arubaports.com/main/"
+target="_blank"
+rel="noopener">
+VISIT →
+</a>
+
+</div>
+
+
+<div class="resource">
+
+<h3>✈️ Aruba Airport</h3>
+
+<p>
+Airport and live arrival information.
+</p>
+
+<a
+href="https://www.airportaruba.com/"
+target="_blank"
+rel="noopener">
+VISIT →
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+
+<section>
+
+<div class="disclaimer">
+
+<strong>ArubaCam.com Independent Website Notice</strong>
+
+<br><br>
+
+ArubaCam.com is an independent informational website and is not
+affiliated with, sponsored by, endorsed by, or operated by the Aruba
+Tourism Authority, Government of Aruba, Aruba Ports Authority,
+EarthCam, any hotel, resort, camera operator, or other third-party
+organization referenced on this website unless expressly stated.
+
+<br><br>
+
+Live camera feeds, weather information, maps, schedules, links and
+other third-party information are provided by their respective
+operators and may change, become unavailable, be delayed or contain
+errors. ArubaCam.com does not control third-party camera availability.
+
+<br><br>
+
+All trademarks, business names, photographs, camera feeds and other
+intellectual property remain the property of their respective owners.
+ArubaCam.com links visitors to third-party camera providers rather than
+claiming ownership of their live video feeds.
+
+<br><br>
+
+Visitors should verify travel requirements, weather, ocean conditions,
+transportation, reservations, operating hours and other important
+information directly with the appropriate official source before
+making travel decisions.
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="brand">
+ArubaCam.com
+</div>
+
+<p>
+SEE ARUBA LIVE
+</p>
+
+<p>
+Beaches • Weather • Webcams • Cruise Ships • Island Life
+</p>
+
+<p style="font-size:12px;margin-top:20px;">
+© <span id="year"></span> ArubaCam.com
+</p>
+
+</footer>
+
+
+<script>
+
+/* COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+/* ARUBA LIVE CLOCK */
+
+function updateArubaTime(){
+
+    const now = new Date();
+
+    const time = new Intl.DateTimeFormat(
+        "en-US",
+        {
+            timeZone:"America/Aruba",
+            hour:"numeric",
+            minute:"2-digit",
+            second:"2-digit",
+            hour12:true
+        }
+    ).format(now);
+
+    document.getElementById("arubaTime").textContent = time;
+
+    document.getElementById("dashboardTime").textContent = time;
+}
+
+updateArubaTime();
+
+setInterval(updateArubaTime,1000);
+
+
+/* LIVE WEATHER
+   Uses Open-Meteo.
+   No API key is required for basic use.
+*/
+
+async function loadWeather(){
+
+    const url =
+    "https://api.open-meteo.com/v1/forecast?latitude=12.5211&longitude=-69.9683&current=temperature_2m,wind_speed_10m&daily=sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FAruba&forecast_days=1";
+
+    try{
+
+        const response = await fetch(url);
+
+        if(!response.ok){
+            throw new Error("Weather unavailable");
+        }
+
+        const data = await response.json();
+
+        const temp =
+        Math.round(data.current.temperature_2m) + "°F";
+
+        const wind =
+        Math.round(data.current.wind_speed_10m) + " mph";
+
+        document.getElementById("temperature").textContent =
+        temp;
+
+        document.getElementById("wind").textContent =
+        "Wind " + wind;
+
+        document.getElementById("dashboardTemp").textContent =
+        temp;
+
+        document.getElementById("dashboardWind").textContent =
+        wind;
+
+
+        if(
+            data.daily &&
+            data.daily.sunset &&
+            data.daily.sunset.length
+        ){
+
+            const sunsetDate =
+            new Date(data.daily.sunset[0]);
+
+            const sunset =
+            new Intl.DateTimeFormat(
+                "en-US",
+                {
+                    timeZone:"America/Aruba",
+                    hour:"numeric",
+                    minute:"2-digit",
+                    hour12:true
+                }
+            ).format(sunsetDate);
+
+            document.getElementById("sunset").textContent =
+            sunset;
+        }
+
+    }
+
+    catch(error){
+
+        document.getElementById("temperature").textContent =
+        "Weather unavailable";
+
+        document.getElementById("wind").textContent =
+        "";
+
+        document.getElementById("dashboardTemp").textContent =
+        "Unavailable";
+
+        document.getElementById("dashboardWind").textContent =
+        "Unavailable";
+
+        document.getElementById("sunset").textContent =
+        "Unavailable";
+    }
+}
+
+loadWeather();
+
+/* Refresh weather every 15 minutes */
+
+setInterval(loadWeather,900000);
+
+
+/* ARUBA SEARCH */
+
+function searchAruba(){
+
+    const input =
+    document.getElementById("arubaSearch");
+
+    const query =
+    input.value.trim();
+
+    if(!query){
+        input.focus();
+        return;
+    }
+
+    const url =
+    "https://www.google.com/maps/search/" +
+    encodeURIComponent(query + " Aruba");
+
+    window.open(url,"_blank","noopener");
+}
+
+
+/* ENTER KEY SEARCH */
+
+document
+.getElementById("arubaSearch")
+.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Enter"){
+            searchAruba();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
