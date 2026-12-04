@@ -2,1400 +2,2087 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ArubaCam.com | See Aruba Live</title>
-
-<meta name="description" content="ArubaCam.com helps you see Aruba right now. Explore live Aruba webcams, beaches, weather, cruise information, attractions and island resources.">
-
-<meta name="keywords" content="Aruba webcam, Aruba live cam, Aruba beach cam, Eagle Beach webcam, Palm Beach Aruba webcam, Aruba live, Aruba weather, Aruba cruise ships, Aruba beaches">
-
-<meta name="robots" content="index, follow">
-
-<meta property="og:title" content="ArubaCam.com | See Aruba Live">
-<meta property="og:description" content="Live cameras, beaches, weather, cruise information and more from Aruba.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArubaCam.com | Live Webcams, Aruba Travel & Tourism Guide</title>
+<meta name="description" content="Explore Aruba with free public webcams, beaches, hotels, restaurants, live weather, cruise schedules, attractions and vacation planning. Your independent Aruba travel guide.">
+<meta name="keywords" content="Aruba, ArubaCam, Aruba webcams, Aruba live cameras, Eagle Beach, Palm Beach, Aruba tourism, Aruba vacation, Aruba hotels, Aruba restaurants, Aruba cruise ships, Aruba weather, free things to do in Aruba">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#073f5c">
+<link rel="canonical" href="https://arubacam.com/">
+<meta property="og:title" content="ArubaCam.com - Your Window to Paradise">
+<meta property="og:description" content="See Aruba Live. Explore Aruba. Experience Aruba.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arubacam.com/">
-
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"WebSite",
+"name":"ArubaCam.com",
+"url":"https://arubacam.com/",
+"description":"Independent Aruba webcam, travel and tourism guide",
+"inLanguage":"en"
+}
+</script>
 <style>
-
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+:root{
+--navy:#073f5c;
+--dark:#032b40;
+--blue:#006b8d;
+--aqua:#00b9c5;
+--gold:#ffd447;
+--white:#ffffff;
+--bg:#f0faff;
+--text:#17384c;
+--muted:#486778;
+--border:#d4e6ed;
+--shadow:0 8px 28px rgba(3,63,92,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+body.large-text{font-size:1.2rem}
+body.contrast{--bg:#fff;--text:#000;--muted:#17212a;--blue:#00445e;--border:#555;--navy:#002b40}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{touch-action:manipulation}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e88a00;outline-offset:4px}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p{margin-top:0}
+h1,h2,h3,h4{line-height:1.2}
+h2,h3,h4{color:var(--navy)}
+h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+h3{font-size:1.3rem}
+p{margin-bottom:14px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:10px;top:10px;background:white;padding:15px;z-index:9999}
+.livebar{background:var(--dark);color:white;display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;padding:10px 4%;font-size:.9em;font-weight:bold}
+.dot{display:inline-block;width:9px;height:9px;background:#ff6464;border-radius:50%;margin-right:6px}
+.livebar a{color:white}
+.access{display:flex;gap:6px}
+.access button{background:transparent;color:white;border:1px solid #8ab5c5;border-radius:5px;padding:4px 10px}
+nav{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 18px #003c501a;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:var(--blue);white-space:nowrap}
+.logo span{color:#b57400}
+.navlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{font-size:.88em;font-weight:bold;color:var(--navy)}
+.menu-button{display:none}
+.hero{position:relative;min-height:570px;display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 20px;color:white;background:linear-gradient(135deg,rgba(0,39,61,.78),rgba(0,99,120,.55)),url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat,var(--navy)}
+.hero-content{max-width:1000px;width:100%}
+.hero-badge{display:inline-block;border:1px solid #ffffff80;background:#073f5cbb;border-radius:30px;padding:8px 20px;font-size:.85em;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:clamp(3rem,8vw,6rem);margin:22px 0 8px;letter-spacing:-2px;text-shadow:0 4px 15px #0005}
+.hero h1 span{color:var(--gold)}
+.hero h2{color:white;font-size:clamp(1.7rem,4vw,2.7rem);margin:0 0 14px}
+.hero p{font-size:1.15em;max-width:780px;margin:14px auto 25px}
+.hero-tagline{color:var(--gold);font-weight:bold;letter-spacing:1px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;background:var(--blue);color:white;border:0;border-radius:8px;padding:12px 19px;font-weight:bold;text-align:center;line-height:1.4}
+.btn:hover{filter:brightness(.9);text-decoration:none}
+.btn.gold{background:var(--gold);color:#17384c}
+.btn.white{background:white;color:var(--navy)}
+.btn.outline{background:white;color:var(--blue);border:1px solid var(--blue)}
+.btn.small{font-size:.86em;padding:9px 12px}
+.hero .btn{margin:5px;padding:15px 25px}
+.searchbox{display:flex;max-width:760px;margin:30px auto 0;background:white;padding:7px;border-radius:10px;gap:7px}
+.searchbox input{flex:1;min-width:0;border:0;padding:13px;color:#17384c;background:white}
+.searchbox button{white-space:nowrap}
+section{padding:65px 5%}
+.container{max-width:1250px;margin:auto}
+.section-title{text-align:center;margin:0 auto 32px;max-width:850px}
+.section-title h2{margin-bottom:10px}
+.section-title p{color:var(--muted)}
+.eyebrow{color:var(--blue);font-size:.8em;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:23px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:10px 0}
+.card p{color:var(--muted)}
+.card .icon{font-size:2.2rem}
+.card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.card .actions .btn{flex:1}
+.card img{width:100%;height:185px;object-fit:cover;border-radius:10px}
+.soft{background:#e4f5fa}
+.white-section{background:white}
+.dark-section{background:linear-gradient(135deg,#032b40,#075a73);color:white}
+.dark-section h2,.dark-section h3,.dark-section .section-title p,.dark-section .eyebrow{color:white}
+.dark-section .card h3{color:var(--navy)}
+.dashboard{padding:35px 5%}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.status{background:#ffffff12;border:1px solid #ffffff40;border-radius:12px;padding:20px 12px;text-align:center}
+.status span{display:block;font-size:1.5rem}
+.status strong{display:block;font-size:1.3rem;margin:5px 0;color:white}
+.status small{color:#d4eff8}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.quick{background:white;border:1px solid var(--border);border-radius:12px;padding:20px 10px;text-align:center;font-weight:bold;color:var(--navy);box-shadow:var(--shadow)}
+.quick span{display:block;font-size:2rem;margin-bottom:7px}
+.quick:hover{background:#dff6fa;text-decoration:none}
+.notice{background:#fff8de;color:#624900;border:1px solid #e5cc7c;border-radius:10px;padding:15px 18px;margin:20px 0;font-size:.92em}
+.info{background:#e8f6fb;color:#16465d;border:1px solid #bcdfe9;border-radius:10px;padding:15px;margin:15px 0}
+.camera-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px}
+.camera{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.camera-art{min-height:150px;background:linear-gradient(155deg,#007a9d,#00a7b0);color:white;display:flex;align-items:center;justify-content:center;position:relative;font-size:3.7rem}
+.camera-art.sunset{background:linear-gradient(145deg,#bd5838,#eeae45)}
+.camera-art.green{background:linear-gradient(145deg,#007d6d,#38bca5)}
+.camera-art.port{background:linear-gradient(145deg,#173f69,#328eb3)}
+.camera-label{position:absolute;left:12px;top:12px;background:#fff;color:#17384c;font-size:.72rem;font-weight:bold;padding:5px 9px;border-radius:5px}
+.camera-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.camera-body h3{margin-top:0}
+.camera-body .btn{margin-top:auto}
+.camera-body small{color:var(--muted);margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 25px}
+.filters button{background:white;color:var(--navy);border:1px solid var(--border);border-radius:25px;padding:9px 17px;font-weight:bold}
+.filters button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 25px}
+.toolbar input{flex:2;min-width:180px}
+.toolbar select{flex:1;min-width:160px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #a9c3cf;border-radius:8px;background:white;color:#17384c}
+label{display:block;font-weight:bold;margin-bottom:6px;color:var(--navy)}
+.field{margin-bottom:15px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#map{height:460px;border:1px solid var(--border);border-radius:12px;z-index:1;background:#d9eff7}
+.map-wrap{padding:12px;background:white;border-radius:15px;box-shadow:var(--shadow)}
+.map-controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.forecast{background:white;border:1px solid var(--border);border-radius:12px;padding:17px 10px;text-align:center;color:var(--text)}
+.forecast strong{display:block;color:var(--navy)}
+.forecast .weather-icon{font-size:2rem;display:block;margin:6px}
+.forecast small{display:block;color:var(--muted)}
+.big-number{font-size:2rem;color:var(--navy);font-weight:900;margin:12px 0}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding:12px 0}
+.list-item:last-child{border-bottom:0}
+.list-item strong{display:block}
+.list-item small{color:var(--muted)}
+.saved-list{max-height:450px;overflow:auto}
+.resource-list{display:grid;gap:10px}
+.resource-link{display:block;padding:12px 15px;background:#f4fafc;border:1px solid var(--border);border-radius:8px;color:var(--navy);font-weight:bold}
+.resource-link:hover{background:#e2f4f9}
+.contact-card{text-align:center}
+.contact-card .btn{margin-top:8px}
+.banner{text-align:center;padding:50px 20px;background:linear-gradient(120deg,#006783,#009eaa);color:white}
+.banner h2{color:white}
+.banner p{max-width:800px;margin:10px auto 20px}
+footer{background:var(--dark);color:#e0f2f7;text-align:center;padding:45px 5%}
+footer a{color:white}
+footer .logo{color:white;font-size:2rem}
+footer .logo span{color:var(--gold)}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:20px 0}
+footer small{display:block;color:#c5dce5}
+dialog{border:0;border-radius:14px;padding:28px;width:min(720px,92vw);max-height:85vh;overflow:auto;color:var(--text);background:white;box-shadow:0 15px 70px #0005}
+dialog::backdrop{background:#001e32bb}
+.dialog-close{float:right}
+.hidden{display:none!important}
+.result-count{color:var(--muted);margin-bottom:18px;text-align:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.emergency{border-left:5px solid #b52a30}
+.emergency strong{color:#9b1721}
+#backTop{position:fixed;bottom:20px;right:20px;z-index:999;width:46px;height:46px;border-radius:50%;border:1px solid white;background:var(--navy);color:white;font-size:1.4rem;box-shadow:var(--shadow)}
+@media(max-width:1000px){
+.menu-button{display:inline-flex}
+.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:20px;box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+.navlinks.open{display:grid;grid-template-columns:1fr 1fr}
+.navlinks a{padding:8px}
+}
+@media(max-width:650px){
+section{padding:42px 4%}
+.livebar{gap:8px 15px;font-size:.78em}
+.hero{min-height:500px;padding:45px 15px}
+.hero h1{letter-spacing:-1px}
+.searchbox{flex-direction:column}
+.searchbox button{width:100%}
+.grid.two{grid-template-columns:1fr}
+.field-row{grid-template-columns:1fr}
+.quick-grid{grid-template-columns:repeat(2,1fr)}
+.status-grid{grid-template-columns:repeat(2,1fr)}
+#map{height:360px}
+.card{padding:18px}
+.camera{padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
 }
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f4fbff;
-    color:#15324a;
-    line-height:1.6;
-}
-
-a{
-    text-decoration:none;
-}
-
-/* TOP LIVE BAR */
-
-.livebar{
-    background:#052f46;
-    color:white;
-    padding:10px 18px;
-    display:flex;
-    justify-content:center;
-    gap:28px;
-    flex-wrap:wrap;
-    font-size:14px;
-    font-weight:bold;
-}
-
-.live-dot{
-    color:#ff4545;
-}
-
-/* NAV */
-
-nav{
-    background:white;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 6%;
-    position:sticky;
-    top:0;
-    z-index:1000;
-    box-shadow:0 2px 10px rgba(0,0,0,.08);
-}
-
-.logo{
-    font-size:28px;
-    font-weight:900;
-    color:#007fa8;
-}
-
-.logo span{
-    color:#f4a900;
-}
-
-.navlinks{
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.navlinks a{
-    color:#16415b;
-    font-size:14px;
-    font-weight:bold;
-}
-
-/* HERO */
-
-.hero{
-    min-height:610px;
-    background:
-    linear-gradient(rgba(0,44,68,.35),rgba(0,44,68,.65)),
-    url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=85")
-    center/cover no-repeat;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    color:white;
-    padding:50px 20px;
-}
-
-.hero-content{
-    max-width:900px;
-}
-
-.hero-badge{
-    display:inline-block;
-    background:#e9272d;
-    padding:8px 18px;
-    border-radius:30px;
-    font-weight:bold;
-    margin-bottom:20px;
-}
-
-.hero h1{
-    font-size:72px;
-    line-height:1;
-    text-shadow:0 4px 15px rgba(0,0,0,.35);
-}
-
-.hero h2{
-    font-size:30px;
-    margin-top:14px;
-}
-
-.hero p{
-    font-size:19px;
-    margin:18px auto 28px;
-    max-width:720px;
-}
-
-.main-button{
-    display:inline-block;
-    background:#ffd447;
-    color:#14364a;
-    padding:16px 30px;
-    border-radius:8px;
-    font-size:18px;
-    font-weight:900;
-    margin:5px;
-}
-
-.secondary-button{
-    display:inline-block;
-    background:white;
-    color:#007fa8;
-    padding:16px 30px;
-    border-radius:8px;
-    font-size:18px;
-    font-weight:900;
-    margin:5px;
-}
-
-/* SECTIONS */
-
-section{
-    padding:65px 6%;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:35px;
-}
-
-.section-title h2{
-    font-size:38px;
-    color:#073f5c;
-}
-
-.section-title p{
-    max-width:760px;
-    margin:8px auto;
-    color:#557383;
-}
-
-/* LIVE DASHBOARD */
-
-.dashboard{
-    background:#073f5c;
-    color:white;
-}
-
-.dashboard .section-title h2,
-.dashboard .section-title p{
-    color:white;
-}
-
-.status-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:18px;
-    max-width:1100px;
-    margin:auto;
-}
-
-.status{
-    background:rgba(255,255,255,.11);
-    padding:25px;
-    border-radius:14px;
-    text-align:center;
-    border:1px solid rgba(255,255,255,.2);
-}
-
-.status .icon{
-    font-size:32px;
-}
-
-.status strong{
-    display:block;
-    font-size:22px;
-    margin-top:6px;
-}
-
-.status small{
-    color:#cce8f3;
-}
-
-/* CAMERAS */
-
-.camera-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-    gap:22px;
-    max-width:1200px;
-    margin:auto;
-}
-
-.camera{
-    background:white;
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 5px 20px rgba(0,0,0,.09);
-    transition:.2s;
-}
-
-.camera:hover{
-    transform:translateY(-4px);
-}
-
-.camera-image{
-    height:180px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:58px;
-    color:white;
-    background:linear-gradient(135deg,#00a8cc,#006a91);
-    position:relative;
-}
-
-.camera-image.beach{
-    background:linear-gradient(135deg,#28c5d8,#007fa8);
-}
-
-.camera-image.sunset{
-    background:linear-gradient(135deg,#ffb347,#e95b47);
-}
-
-.camera-image.palm{
-    background:linear-gradient(135deg,#23b574,#008b72);
-}
-
-.live-label{
-    position:absolute;
-    top:12px;
-    left:12px;
-    background:#e9272d;
-    color:white;
-    padding:5px 10px;
-    border-radius:5px;
-    font-size:12px;
-    font-weight:bold;
-}
-
-.camera-body{
-    padding:20px;
-}
-
-.camera-body h3{
-    color:#073f5c;
-    margin-bottom:5px;
-}
-
-.camera-body p{
-    color:#607985;
-    min-height:48px;
-}
-
-.watch{
-    display:block;
-    margin-top:15px;
-    text-align:center;
-    background:#007fa8;
-    color:white;
-    padding:12px;
-    border-radius:7px;
-    font-weight:bold;
-}
-
-.watch:hover{
-    background:#005f7d;
-}
-
-/* MAP */
-
-.map-section{
-    background:#eaf8fc;
-}
-
-.map-wrap{
-    max-width:1100px;
-    margin:auto;
-    background:white;
-    padding:12px;
-    border-radius:15px;
-    box-shadow:0 4px 20px rgba(0,0,0,.08);
-}
-
-.map-wrap iframe{
-    width:100%;
-    height:450px;
-    border:0;
-    border-radius:10px;
-}
-
-/* EXPLORE */
-
-.explore-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:18px;
-    max-width:1150px;
-    margin:auto;
-}
-
-.explore-card{
-    background:white;
-    padding:27px 18px;
-    text-align:center;
-    border-radius:12px;
-    box-shadow:0 4px 15px rgba(0,0,0,.07);
-}
-
-.explore-card .emoji{
-    font-size:38px;
-}
-
-.explore-card h3{
-    margin:8px 0;
-    color:#073f5c;
-}
-
-.explore-card a{
-    color:#007fa8;
-    font-weight:bold;
-}
-
-/* CRUISE */
-
-.cruise{
-    background:#062f47;
-    color:white;
-}
-
-.cruise-box{
-    max-width:950px;
-    margin:auto;
-    text-align:center;
-    background:rgba(255,255,255,.1);
-    padding:35px;
-    border-radius:16px;
-}
-
-.cruise h2{
-    font-size:36px;
-}
-
-.cruise p{
-    margin:12px 0 22px;
-}
-
-.cruise a{
-    display:inline-block;
-    padding:14px 24px;
-    background:#ffd447;
-    color:#17394c;
-    border-radius:7px;
-    font-weight:bold;
-}
-
-/* OFFICIAL SOURCES */
-
-.resources{
-    background:white;
-}
-
-.resource-grid{
-    max-width:1000px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:18px;
-}
-
-.resource{
-    border:1px solid #dbe8ed;
-    border-radius:12px;
-    padding:22px;
-}
-
-.resource h3{
-    color:#073f5c;
-}
-
-.resource a{
-    display:inline-block;
-    margin-top:12px;
-    color:#007fa8;
-    font-weight:bold;
-}
-
-/* SEARCH */
-
-.searchbox{
-    max-width:800px;
-    margin:30px auto 0;
-    display:flex;
-    background:white;
-    padding:7px;
-    border-radius:9px;
-}
-
-.searchbox input{
-    flex:1;
-    padding:15px;
-    border:0;
-    outline:0;
-    font-size:16px;
-}
-
-.searchbox button{
-    border:0;
-    background:#ffd447;
-    padding:0 24px;
-    border-radius:7px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-/* DISCLAIMER */
-
-.disclaimer{
-    max-width:1000px;
-    margin:auto;
-    font-size:13px;
-    color:#61727b;
-    text-align:center;
-}
-
-/* FOOTER */
-
-footer{
-    background:#032638;
-    color:#d6e9f0;
-    padding:35px 6%;
-    text-align:center;
-}
-
-footer .brand{
-    color:white;
-    font-size:26px;
-    font-weight:bold;
-}
-
-footer p{
-    margin-top:8px;
-}
-
-/* MOBILE */
-
-@media(max-width:700px){
-
-    .hero h1{
-        font-size:48px;
-    }
-
-    .hero h2{
-        font-size:24px;
-    }
-
-    nav{
-        justify-content:center;
-    }
-
-    .navlinks{
-        display:none;
-    }
-
-    .searchbox{
-        display:block;
-    }
-
-    .searchbox button{
-        width:100%;
-        padding:14px;
-    }
-}
-
 </style>
 </head>
-
 <body>
 
-<!-- LIVE TOP BAR -->
+<a class="skip" href="#main">Skip to main content</a>
 
 <div class="livebar">
-
-<div>
-<span class="live-dot">●</span>
-ARUBA LIVE
+<span><span class="dot"></span> ARUBA NOW</span>
+<span>🕒 <span id="topTime">Loading time...</span> AST</span>
+<span>🌡️ <span id="topTemp">Loading weather...</span></span>
+<span>💨 <span id="topWind">--</span></span>
+<div class="access">
+<button id="textToggle" aria-pressed="false">A+ Text</button>
+<button id="contrastToggle" aria-pressed="false">Contrast</button>
+</div>
 </div>
 
-<div>
-🕒 Aruba Time:
-<span id="arubaTime">Loading...</span>
-</div>
-
-<div>
-🌡️
-<span id="temperature">Loading weather...</span>
-</div>
-
-<div>
-💨
-<span id="wind">Loading...</span>
-</div>
-
-</div>
-
-
-<!-- NAVIGATION -->
-
-<nav>
-
-<div class="logo">
-Aruba<span>Cam</span>.com
-</div>
-
-<div class="navlinks">
+<nav aria-label="Main navigation">
+<a class="logo" href="#">Aruba<span>Cam</span>.com</a>
+<button class="btn small menu-button" id="menuButton" aria-expanded="false" aria-controls="navigation">☰ Menu</button>
+<div class="navlinks" id="navigation">
 <a href="#live">LIVE CAMS</a>
-<a href="#now">ARUBA NOW</a>
-<a href="#map">MAP</a>
-<a href="#explore">EXPLORE</a>
-<a href="#cruise">CRUISE SHIPS</a>
+<a href="#beaches">BEACHES</a>
+<a href="#directory">DIRECTORY</a>
+<a href="#attractions">THINGS TO DO</a>
+<a href="#island-map">MAP</a>
+<a href="#weather">WEATHER</a>
+<a href="#travel">TRAVEL</a>
+<a href="#planner">MY TRIP</a>
+<a href="#contact">CONTACT</a>
 </div>
-
 </nav>
 
-
-<!-- HERO -->
-
 <header class="hero">
-
 <div class="hero-content">
-
-<div class="hero-badge">
-🔴 SEE ARUBA RIGHT NOW
+<span class="hero-badge">YOUR INDEPENDENT ARUBA TRAVEL GUIDE</span>
+<h1>Aruba<span>Cam</span>.com</h1>
+<h2>Your Window to Paradise</h2>
+<p class="hero-tagline">SEE ARUBA LIVE. EXPLORE ARUBA. EXPERIENCE ARUBA.</p>
+<p>Discover beautiful beaches, public webcams, island attractions, resorts, restaurants and everything you need to plan your Aruba vacation.</p>
+<a class="btn gold" href="#live">🔴 Watch Aruba Webcams</a>
+<a class="btn white" href="#explore">🌴 Explore the Island</a>
+<form class="searchbox" id="heroSearch">
+<input id="searchInput" aria-label="Search Aruba travel directory" placeholder="Search beaches, hotels, restaurants, attractions..." required>
+<button class="btn gold" type="submit">Search Aruba</button>
+</form>
 </div>
-
-<h1>ARUBACAM.COM</h1>
-
-<h2>SEE ARUBA LIVE</h2>
-
-<p>
-Beaches. Ocean. Weather. Sunsets. Cruise ships.
-Explore Aruba from anywhere in the world.
-</p>
-
-<a class="main-button" href="#live">
-WATCH LIVE CAMS
-</a>
-
-<a class="secondary-button" href="#map">
-EXPLORE ARUBA
-</a>
-
-<div class="searchbox">
-
-<input
-id="arubaSearch"
-type="text"
-placeholder="Search Aruba beaches, restaurants, attractions..."
->
-
-<button onclick="searchAruba()">
-SEARCH
-</button>
-
-</div>
-
-</div>
-
 </header>
 
+<main id="main">
 
-<!-- ARUBA NOW -->
-
-<section class="dashboard" id="now">
-
+<section class="dashboard dark-section" id="now">
+<div class="container">
 <div class="section-title">
-
-<h2>🌴 ARUBA RIGHT NOW</h2>
-
-<p>
-A quick live snapshot of Aruba.
-</p>
-
+<h2>🌴 Aruba Right Now</h2>
+<p>Your island information dashboard</p>
 </div>
-
 <div class="status-grid">
-
 <div class="status">
-
-<div class="icon">🕒</div>
-
-<strong id="dashboardTime">
-Loading...
-</strong>
-
-<small>Current Aruba Time</small>
-
+<span>🕒</span>
+<strong id="currentTime">--</strong>
+<small>Aruba Local Time</small>
 </div>
-
-
 <div class="status">
-
-<div class="icon">🌡️</div>
-
-<strong id="dashboardTemp">
-Loading...
-</strong>
-
+<span>🌡️</span>
+<strong id="currentTemp">--</strong>
 <small>Current Temperature</small>
-
 </div>
-
-
 <div class="status">
-
-<div class="icon">💨</div>
-
-<strong id="dashboardWind">
-Loading...
-</strong>
-
-<small>Current Wind</small>
-
+<span>💨</span>
+<strong id="currentWind">--</strong>
+<small>Wind Speed</small>
 </div>
-
-
 <div class="status">
-
-<div class="icon">🌅</div>
-
-<strong id="sunset">
-Loading...
-</strong>
-
+<span>💧</span>
+<strong id="humidity">--</strong>
+<small>Humidity</small>
+</div>
+<div class="status">
+<span>🌅</span>
+<strong id="sunrise">--</strong>
+<small>Today's Sunrise</small>
+</div>
+<div class="status">
+<span>🌇</span>
+<strong id="sunset">--</strong>
 <small>Today's Sunset</small>
-
 </div>
-
 </div>
-
+<p class="center" style="margin:15px 0 0;font-size:.8em" id="weatherUpdated">Weather data loading...</p>
+</div>
 </section>
-
-
-<!-- LIVE CAMERAS -->
-
-<section id="live">
-
-<div class="section-title">
-
-<h2>🔴 LIVE FROM ARUBA</h2>
-
-<p>
-Watch Aruba through authorized live-camera providers.
-Camera availability is controlled by each camera operator.
-</p>
-
-</div>
-
-
-<div class="camera-grid">
-
-
-<!-- OFFICIAL ARUBA DIRECTORY -->
-
-<div class="camera">
-
-<div class="camera-image beach">
-
-<span class="live-label">LIVE CAMS</span>
-
-🏝️
-
-</div>
-
-<div class="camera-body">
-
-<h3>Official Aruba Webcam Directory</h3>
-
-<p>
-Access Aruba's official tourism directory of island webcams.
-</p>
-
-<a
-class="watch"
-href="https://www.aruba.com/us/live-webcams-and-channels"
-target="_blank"
-rel="noopener">
-WATCH CAMERAS →
-</a>
-
-</div>
-
-</div>
-
-
-<!-- BUCUTI -->
-
-<div class="camera">
-
-<div class="camera-image sunset">
-
-<span class="live-label">LIVE</span>
-
-🌊
-
-</div>
-
-<div class="camera-body">
-
-<h3>Eagle Beach</h3>
-
-<p>
-Live views from Bucuti & Tara on Aruba's famous Eagle Beach.
-</p>
-
-<a
-class="watch"
-href="https://www.earthcam.com/cams/aruba/eaglebeach/"
-target="_blank"
-rel="noopener">
-WATCH LIVE →
-</a>
-
-</div>
-
-</div>
-
-
-<!-- PLAYA LINDA -->
-
-<div class="camera">
-
-<div class="camera-image palm">
-
-<span class="live-label">LIVE</span>
-
-🌴
-
-</div>
-
-<div class="camera-body">
-
-<h3>Playa Linda</h3>
-
-<p>
-Live Pool Deck and Beach/Ocean cameras from Playa Linda Beach Resort.
-</p>
-
-<a
-class="watch"
-href="https://www.playalinda.com/webcams/"
-target="_blank"
-rel="noopener">
-WATCH LIVE →
-</a>
-
-</div>
-
-</div>
-
-
-<!-- PALM BEACH -->
-
-<div class="camera">
-
-<div class="camera-image beach">
-
-<span class="live-label">CAM DIRECTORY</span>
-
-☀️
-
-</div>
-
-<div class="camera-body">
-
-<h3>Palm Beach</h3>
-
-<p>
-Find current Palm Beach and resort-area live views through Aruba's official webcam directory.
-</p>
-
-<a
-class="watch"
-href="https://www.aruba.com/us/live-webcams-and-channels"
-target="_blank"
-rel="noopener">
-VIEW LIVE OPTIONS →
-</a>
-
-</div>
-
-</div>
-
-
-<!-- COSTA LINDA -->
-
-<div class="camera">
-
-<div class="camera-image sunset">
-
-<span class="live-label">CAM DIRECTORY</span>
-
-🏖️
-
-</div>
-
-<div class="camera-body">
-
-<h3>Costa Linda / Eagle Beach</h3>
-
-<p>
-Access the Costa Linda sea-view and Eagle Beach camera through Aruba's tourism directory.
-</p>
-
-<a
-class="watch"
-href="https://www.aruba.com/us/live-webcams-and-channels"
-target="_blank"
-rel="noopener">
-VIEW CAMERA →
-</a>
-
-</div>
-
-</div>
-
-
-<!-- AMSTERDAM MANOR -->
-
-<div class="camera">
-
-<div class="camera-image palm">
-
-<span class="live-label">CAM DIRECTORY</span>
-
-🌅
-
-</div>
-
-<div class="camera-body">
-
-<h3>Amsterdam Manor</h3>
-
-<p>
-Watch for beach conditions, palm trees and Aruba sunsets.
-</p>
-
-<a
-class="watch"
-href="https://www.aruba.com/us/live-webcams-and-channels"
-target="_blank"
-rel="noopener">
-VIEW CAMERA →
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- MAP -->
-
-<section class="map-section" id="map">
-
-<div class="section-title">
-
-<h2>📍 EXPLORE ARUBA</h2>
-
-<p>
-Move around the island and discover beaches, resorts,
-restaurants and attractions.
-</p>
-
-</div>
-
-
-<div class="map-wrap">
-
-<iframe
-title="Map of Aruba"
-loading="lazy"
-src="https://www.openstreetmap.org/export/embed.html?bbox=-70.10%2C12.40%2C-69.80%2C12.65&layer=mapnik">
-</iframe>
-
-</div>
-
-</section>
-
-
-<!-- EXPLORE -->
 
 <section id="explore">
-
+<div class="container">
 <div class="section-title">
-
-<h2>DISCOVER ARUBA</h2>
-
-<p>
-ArubaCam is more than cameras. Use it as your starting point
-for exploring the island.
-</p>
-
+<div class="eyebrow">Discover Paradise</div>
+<h2>Everything Aruba</h2>
+<p>Plan your entire island experience from one convenient website.</p>
 </div>
-
-
-<div class="explore-grid">
-
-<div class="explore-card">
-<div class="emoji">🏖️</div>
-<h3>Beaches</h3>
-<a href="https://www.aruba.com/us/things-to-do/beaches-and-coves"
-target="_blank" rel="noopener">
-Explore Beaches →
-</a>
+<div class="quick-grid">
+<a class="quick" href="#live"><span>📹</span>Live Webcams</a>
+<a class="quick" href="#beaches"><span>🏖️</span>Beaches</a>
+<a class="quick" href="#directory" data-category="Hotels"><span>🏨</span>Hotels & Resorts</a>
+<a class="quick" href="#directory" data-category="Dining"><span>🍽️</span>Restaurants</a>
+<a class="quick" href="#attractions"><span>🌴</span>Attractions</a>
+<a class="quick" href="#free"><span>☀️</span>Free Activities</a>
+<a class="quick" href="#directory" data-category="Shopping"><span>🛍️</span>Shopping</a>
+<a class="quick" href="#directory" data-category="Nightlife"><span>🎶</span>Nightlife</a>
+<a class="quick" href="#flights"><span>✈️</span>Flights</a>
+<a class="quick" href="#cruise"><span>🚢</span>Cruise Ships</a>
+<a class="quick" href="#transport"><span>🚕</span>Transportation</a>
+<a class="quick" href="#events"><span>🎉</span>Island Events</a>
+<a class="quick" href="#weather"><span>🌤️</span>Weather</a>
+<a class="quick" href="#island-map"><span>📍</span>Island Map</a>
+<a class="quick" href="#planner"><span>📅</span>Trip Planner</a>
+<a class="quick" href="#essentials"><span>🧳</span>Travel Essentials</a>
+<a class="quick" href="#news"><span>📰</span>Aruba News</a>
+<a class="quick" href="#assistance"><span>🏥</span>Visitor Assistance</a>
 </div>
-
-
-<div class="explore-card">
-<div class="emoji">🍽️</div>
-<h3>Restaurants</h3>
-<a href="https://www.google.com/maps/search/restaurants+Aruba"
-target="_blank" rel="noopener">
-Find Restaurants →
-</a>
 </div>
-
-
-<div class="explore-card">
-<div class="emoji">🏨</div>
-<h3>Hotels & Resorts</h3>
-<a href="https://www.google.com/maps/search/hotels+resorts+Aruba"
-target="_blank" rel="noopener">
-Find Hotels →
-</a>
-</div>
-
-
-<div class="explore-card">
-<div class="emoji">🎰</div>
-<h3>Casinos & Nightlife</h3>
-<a href="https://www.google.com/maps/search/casinos+nightlife+Aruba"
-target="_blank" rel="noopener">
-Explore →
-</a>
-</div>
-
-
-<div class="explore-card">
-<div class="emoji">🤿</div>
-<h3>Snorkeling & Diving</h3>
-<a href="https://www.google.com/maps/search/snorkeling+diving+Aruba"
-target="_blank" rel="noopener">
-Explore →
-</a>
-</div>
-
-
-<div class="explore-card">
-<div class="emoji">🌵</div>
-<h3>Nature & Outdoors</h3>
-<a href="https://www.aruba.com/us/why-aruba/adventure"
-target="_blank" rel="noopener">
-Explore →
-</a>
-</div>
-
-
-<div class="explore-card">
-<div class="emoji">🛍️</div>
-<h3>Shopping</h3>
-<a href="https://www.google.com/maps/search/shopping+Aruba"
-target="_blank" rel="noopener">
-Find Shopping →
-</a>
-</div>
-
-
-<div class="explore-card">
-<div class="emoji">🎉</div>
-<h3>Events</h3>
-<a href="https://www.aruba.com/us/calendar-lite"
-target="_blank" rel="noopener">
-See Events →
-</a>
-</div>
-
-</div>
-
 </section>
 
-
-<!-- CRUISE SHIPS -->
-
-<section class="cruise" id="cruise">
-
-<div class="cruise-box">
-
-<h2>🚢 ARUBA CRUISE WATCH</h2>
-
-<p>
-See current Aruba port information and official cruise ship schedules.
-Great for visitors who want to know what ships are arriving in Oranjestad.
-</p>
-
-<a
-href="https://www.arubaports.com/main/cruiseship-schedules/"
-target="_blank"
-rel="noopener">
-VIEW OFFICIAL CRUISE SCHEDULE
-</a>
-
-<br><br>
-
-<a
-href="https://www.arubaports.com/main/"
-target="_blank"
-rel="noopener">
-VIEW PORT ARRIVALS & DEPARTURES
-</a>
-
-</div>
-
-</section>
-
-
-<!-- OFFICIAL RESOURCES -->
-
-<section class="resources">
-
+<section id="live" class="white-section">
+<div class="container">
 <div class="section-title">
-
-<h2>OFFICIAL ARUBA RESOURCES</h2>
-
-<p>
-Quick access to trusted island information.
-</p>
-
+<div class="eyebrow">Your Window to Paradise</div>
+<h2>🔴 Free Aruba Webcams</h2>
+<p>Experience Aruba from anywhere in the world. Explore publicly available beach, resort, pool and ocean camera sources.</p>
 </div>
-
-
-<div class="resource-grid">
-
-<div class="resource">
-
-<h3>🇦🇼 Aruba Tourism</h3>
-
-<p>
-Official Aruba travel and tourism information.
-</p>
-
-<a
-href="https://www.aruba.com/us"
-target="_blank"
-rel="noopener">
-VISIT →
-</a>
-
+<div class="filters" id="cameraFilters">
+<button class="active" data-filter="All">All Cameras</button>
+<button data-filter="Beach">Beach</button>
+<button data-filter="Resort">Resorts & Pools</button>
+<button data-filter="Ocean">Ocean & Sunset</button>
+<button data-filter="Harbor">Harbor</button>
+<button data-filter="Directory">Camera Directories</button>
 </div>
-
-
-<div class="resource">
-
-<h3>📷 Live Webcams</h3>
-
-<p>
-Official Aruba tourism webcam directory.
-</p>
-
-<a
-href="https://www.aruba.com/us/live-webcams-and-channels"
-target="_blank"
-rel="noopener">
-WATCH →
-</a>
-
+<p class="result-count" id="cameraCount"></p>
+<div class="camera-grid" id="cameraGrid"></div>
+<div class="notice">
+<strong>Webcam availability:</strong> ArubaCam.com does not operate these cameras. Public viewing is generally free, but providers may display advertisements, impose access restrictions or temporarily discontinue streams. Directory links may require you to select the desired camera. Camera graphics on this page are illustrations, not live images.
 </div>
-
-
-<div class="resource">
-
-<h3>🚢 Aruba Ports</h3>
-
-<p>
-Port information, vessel traffic and cruise schedules.
-</p>
-
-<a
-href="https://www.arubaports.com/main/"
-target="_blank"
-rel="noopener">
-VISIT →
-</a>
-
+<div class="center">
+<a class="btn outline" href="mailto:ALL4aim@hotmail.com?subject=ArubaCam%20Webcam%20Suggestion">Suggest a Public Aruba Webcam</a>
 </div>
-
-
-<div class="resource">
-
-<h3>✈️ Aruba Airport</h3>
-
-<p>
-Airport and live arrival information.
-</p>
-
-<a
-href="https://www.airportaruba.com/"
-target="_blank"
-rel="noopener">
-VISIT →
-</a>
-
 </div>
-
-</div>
-
 </section>
 
-
-<!-- DISCLAIMER -->
-
-<section>
-
-<div class="disclaimer">
-
-<strong>ArubaCam.com Independent Website Notice</strong>
-
-<br><br>
-
-ArubaCam.com is an independent informational website and is not
-affiliated with, sponsored by, endorsed by, or operated by the Aruba
-Tourism Authority, Government of Aruba, Aruba Ports Authority,
-EarthCam, any hotel, resort, camera operator, or other third-party
-organization referenced on this website unless expressly stated.
-
-<br><br>
-
-Live camera feeds, weather information, maps, schedules, links and
-other third-party information are provided by their respective
-operators and may change, become unavailable, be delayed or contain
-errors. ArubaCam.com does not control third-party camera availability.
-
-<br><br>
-
-All trademarks, business names, photographs, camera feeds and other
-intellectual property remain the property of their respective owners.
-ArubaCam.com links visitors to third-party camera providers rather than
-claiming ownership of their live video feeds.
-
-<br><br>
-
-Visitors should verify travel requirements, weather, ocean conditions,
-transportation, reservations, operating hours and other important
-information directly with the appropriate official source before
-making travel decisions.
-
+<section id="beaches" class="soft">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Sun, Sand & Caribbean Water</div>
+<h2>🏖️ Explore Aruba's Beaches</h2>
+<p>Discover famous beaches, quiet coves and beautiful coastal destinations.</p>
 </div>
-
+<div class="grid" id="beachGrid"></div>
+<div class="notice">
+Ocean conditions change throughout the day. Follow posted warnings and local advice. Aruba's eastern and northern shores can have dangerous currents and waves. Do not assume every beach is suitable for swimming.
+</div>
+<div class="center">
+<a class="btn" href="https://www.aruba.com/us/things-to-do/beaches-and-coves" target="_blank" rel="noopener noreferrer">Official Aruba Beach Guide</a>
+</div>
+</div>
 </section>
 
+<section id="directory">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Island Business Directory</div>
+<h2>Find Everything in Aruba</h2>
+<p>Search hotels, restaurants, shopping, nightlife, transportation and tourism businesses.</p>
+</div>
+<div class="toolbar">
+<input id="directorySearch" type="search" aria-label="Search business directory" placeholder="Search by name, category or location">
+<select id="directoryCategory" aria-label="Business category">
+<option value="All">All Categories</option>
+<option>Hotels</option>
+<option>Dining</option>
+<option>Shopping</option>
+<option>Nightlife</option>
+<option>Tours</option>
+<option>Transportation</option>
+<option>Beaches</option>
+<option>Attractions</option>
+<option>Services</option>
+</select>
+<button class="btn" id="directoryReset">Reset</button>
+</div>
+<p class="result-count" id="directoryCount" aria-live="polite"></p>
+<div class="grid" id="directoryGrid"></div>
+<div class="center" style="margin-top:25px">
+<button class="btn" id="showMore">Show More Listings</button>
+<button class="btn outline" id="mapSearch">Search More on Google Maps</button>
+</div>
+<div class="info">
+Listings are informational and are not paid endorsements. Confirm business hours, prices, availability and services directly with each business.
+</div>
+</div>
+</section>
 
-<!-- FOOTER -->
+<section id="attractions" class="white-section">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Make Every Day an Adventure</div>
+<h2>🌴 Things to Do in Aruba</h2>
+<p>Discover Aruba's history, natural beauty, culture and outdoor adventures.</p>
+</div>
+<div class="grid" id="attractionGrid"></div>
+<div class="center" style="margin-top:25px">
+<a class="btn" href="https://www.aruba.com/us/things-to-do" target="_blank" rel="noopener noreferrer">Official Aruba Attractions Guide</a>
+</div>
+</div>
+</section>
+
+<section id="free" class="soft">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Paradise on a Budget</div>
+<h2>☀️ Free Things to Do in Aruba</h2>
+<p>Enjoy the island without spending a fortune.</p>
+</div>
+<div class="grid" id="freeGrid"></div>
+<div class="notice">
+General sightseeing and public beach access may be free. Parking, transportation, equipment rentals, beach chairs, guided tours and private facilities may charge fees. Respect private property and posted restrictions.
+</div>
+</div>
+</section>
+
+<section id="island-map">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Find Your Way Around</div>
+<h2>📍 Interactive Aruba Map</h2>
+<p>Explore beaches and attractions. Select a marker for information and directions.</p>
+</div>
+<div class="map-wrap">
+<div class="map-controls">
+<button class="btn small" id="allMarkers">All Locations</button>
+<button class="btn small outline" id="beachMarkers">Beaches</button>
+<button class="btn small outline" id="attractionMarkers">Attractions</button>
+<button class="btn small outline" id="locateMe">My Location</button>
+<button class="btn small outline" id="resetMap">Reset Map</button>
+</div>
+<div id="map" aria-label="Interactive map of Aruba"></div>
+<p id="mapStatus" class="muted" aria-live="polite" style="margin:10px 0 0">Map markers identify approximate attraction locations.</p>
+</div>
+<div class="center" style="margin-top:20px">
+<a class="btn outline" href="https://www.google.com/maps/search/Aruba/" target="_blank" rel="noopener noreferrer">Open Aruba in Google Maps</a>
+</div>
+</div>
+</section>
+
+<section id="weather" class="dark-section">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Plan Your Perfect Beach Day</div>
+<h2>🌤️ Aruba Weather Forecast</h2>
+<p>Current conditions and the seven-day island forecast.</p>
+</div>
+<div class="forecast-grid" id="forecast">
+<div class="forecast">Loading forecast...</div>
+</div>
+<div class="center" style="margin-top:25px">
+<button class="btn gold" id="refreshWeather">Refresh Weather</button>
+<a class="btn white" href="https://www.meteo.aw/" target="_blank" rel="noopener noreferrer">Official Aruba Meteorological Department</a>
+</div>
+<p class="center" style="font-size:.85em;margin-top:20px">
+Forecast data provided by <a style="color:white;text-decoration:underline" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> when available. Forecasts are not a substitute for official marine or severe-weather advisories.
+</p>
+</div>
+</section>
+
+<section id="travel">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Getting to Paradise</div>
+<h2>✈️ Aruba Travel Center</h2>
+<p>Everything you need to get to Aruba and explore the island.</p>
+</div>
+<div class="grid two">
+
+<article class="card" id="flights">
+<div class="icon">✈️</div>
+<h3>Flights & Airport</h3>
+<p>Queen Beatrix International Airport (AUA) serves Aruba with international flights.</p>
+<div class="resource-list">
+<a class="resource-link" href="https://www.airportaruba.com/" target="_blank" rel="noopener noreferrer">Official Aruba Airport</a>
+<a class="resource-link" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">Search Flights to Aruba</a>
+<a class="resource-link" href="https://www.flightaware.com/live/airport/TNCA" target="_blank" rel="noopener noreferrer">Flight Tracking</a>
+<a class="resource-link" href="https://edcardaruba.aw/" target="_blank" rel="noopener noreferrer">Official Aruba ED Card</a>
+</div>
+</article>
+
+<article class="card" id="cruise">
+<div class="icon">🚢</div>
+<h3>Aruba Cruise Center</h3>
+<p>Explore cruise arrivals, Oranjestad's harbor and shore excursion opportunities.</p>
+<div class="resource-list">
+<a class="resource-link" href="https://www.arubaports.com/main/cruiseship-schedules/" target="_blank" rel="noopener noreferrer">Official Cruise Ship Schedule</a>
+<a class="resource-link" href="https://www.arubaports.com/main/" target="_blank" rel="noopener noreferrer">Aruba Ports Authority</a>
+<a class="resource-link" href="https://www.marinetraffic.com/" target="_blank" rel="noopener noreferrer">Marine Vessel Tracking</a>
+<a class="resource-link" href="https://www.google.com/maps/search/Aruba+shore+excursions/" target="_blank" rel="noopener noreferrer">Find Shore Excursions</a>
+</div>
+</article>
+
+<article class="card" id="transport">
+<div class="icon">🚕</div>
+<h3>Island Transportation</h3>
+<p>Explore Aruba by bus, taxi, rental car or organized excursion.</p>
+<div class="resource-list">
+<a class="resource-link" href="https://arubus.com/" target="_blank" rel="noopener noreferrer">Arubus Public Transportation</a>
+<a class="resource-link" href="https://www.google.com/maps/search/taxi+services+Aruba/" target="_blank" rel="noopener noreferrer">Find Taxi Services</a>
+<a class="resource-link" href="https://www.google.com/maps/search/car+rental+Aruba/" target="_blank" rel="noopener noreferrer">Find Rental Cars</a>
+<a class="resource-link" href="https://www.google.com/maps/search/airport+transfers+Aruba/" target="_blank" rel="noopener noreferrer">Airport Transfers</a>
+</div>
+</article>
+
+<article class="card">
+<div class="icon">🏨</div>
+<h3>Hotels & Vacation Stays</h3>
+<p>Find beachfront resorts, boutique hotels, apartments and vacation rentals.</p>
+<div class="resource-list">
+<a class="resource-link" href="https://www.aruba.com/us/where-to-stay" target="_blank" rel="noopener noreferrer">Official Aruba Accommodation Guide</a>
+<a class="resource-link" href="https://www.google.com/travel/hotels/Aruba" target="_blank" rel="noopener noreferrer">Compare Aruba Hotels</a>
+<a class="resource-link" href="https://www.booking.com/country/aw.html" target="_blank" rel="noopener noreferrer">Booking.com Aruba</a>
+<a class="resource-link" href="https://www.google.com/maps/search/all+inclusive+resorts+Aruba/" target="_blank" rel="noopener noreferrer">Find All-Inclusive Resorts</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="events" class="soft">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Experience Island Life</div>
+<h2>🎉 Aruba Events & Entertainment</h2>
+<p>Explore island celebrations, music, cultural events and entertainment.</p>
+</div>
+<div class="grid">
+<article class="card">
+<div class="icon">🎭</div>
+<h3>Aruba Carnival</h3>
+<p>Colorful costumes, music, parades and traditional island celebrations.</p>
+<a class="btn" href="https://www.google.com/search?q=Aruba+Carnival+official+schedule" target="_blank" rel="noopener noreferrer">Find Current Schedule</a>
+</article>
+<article class="card">
+<div class="icon">🎨</div>
+<h3>Art & Culture</h3>
+<p>Explore local artists, galleries, murals and cultural celebrations.</p>
+<a class="btn" href="https://www.google.com/search?q=Aruba+art+cultural+events" target="_blank" rel="noopener noreferrer">Explore Events</a>
+</article>
+<article class="card">
+<div class="icon">🎵</div>
+<h3>Live Music & Nightlife</h3>
+<p>Find waterfront entertainment, live music and island nightlife.</p>
+<a class="btn" href="https://www.google.com/maps/search/live+music+Aruba/" target="_blank" rel="noopener noreferrer">Find Entertainment</a>
+</article>
+<article class="card">
+<div class="icon">📅</div>
+<h3>Official Events Calendar</h3>
+<p>Check current dates and upcoming events through Aruba Tourism.</p>
+<a class="btn" href="https://www.aruba.com/us/calendar-lite" target="_blank" rel="noopener noreferrer">View Aruba Calendar</a>
+</article>
+</div>
+</div>
+</section>
+
+<section id="planner" class="white-section">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Your Personal Aruba Vacation</div>
+<h2>📅 My Aruba Trip Planner</h2>
+<p>Plan your vacation, save your favorite destinations and organize your activities. No account required.</p>
+</div>
+<div class="grid two">
+
+<article class="card">
+<div class="icon">✈️</div>
+<h3>Vacation Countdown</h3>
+<label for="arrivalDate">When are you arriving in Aruba?</label>
+<input type="date" id="arrivalDate">
+<div class="big-number" id="countdown">Set your arrival date</div>
+<p id="countdownMessage" class="muted">Your vacation countdown will appear here.</p>
+<button class="btn" id="saveArrival">Save Arrival Date</button>
+<button class="btn outline" id="clearArrival">Clear</button>
+</article>
+
+<article class="card">
+<div class="icon">💵</div>
+<h3>Currency Calculator</h3>
+<div class="field">
+<label for="currencyAmount">Amount</label>
+<input type="number" id="currencyAmount" value="100" min="0" step="0.01">
+</div>
+<div class="field">
+<label for="currencyDirection">Convert Currency</label>
+<select id="currencyDirection">
+<option value="usd">US Dollars to Aruban Florin</option>
+<option value="awg">Aruban Florin to US Dollars</option>
+</select>
+</div>
+<div class="big-number" id="currencyResult">179.00 AWG</div>
+<p class="muted">Reference rate: 1 USD = 1.79 AWG. Actual cash, card and exchange rates may differ.</p>
+</article>
+
+<article class="card">
+<div class="icon">📝</div>
+<h3>Create Your Itinerary</h3>
+<form id="itineraryForm">
+<div class="field">
+<label for="activityName">Activity or destination</label>
+<input id="activityName" required maxlength="120" placeholder="Example: Dinner at Eagle Beach">
+</div>
+<div class="field-row">
+<div class="field">
+<label for="activityDate">Date</label>
+<input id="activityDate" type="date">
+</div>
+<div class="field">
+<label for="activityTime">Time</label>
+<input id="activityTime" type="time">
+</div>
+</div>
+<div class="field">
+<label for="activityNotes">Notes</label>
+<textarea id="activityNotes" rows="3" maxlength="500" placeholder="Reservations, transportation or reminders"></textarea>
+</div>
+<button class="btn" type="submit">Add to My Trip</button>
+</form>
+</article>
+
+<article class="card">
+<div class="icon">🗓️</div>
+<h3>My Saved Itinerary</h3>
+<div id="itineraryList" class="saved-list"></div>
+<div class="actions">
+<button class="btn small" id="copyTrip">Copy Trip Plan</button>
+<button class="btn small outline" id="shareTrip">Share Trip</button>
+<button class="btn small outline" id="clearTrip">Clear Trip</button>
+</div>
+</article>
+
+<article class="card">
+<div class="icon">❤️</div>
+<h3>My Favorite Places</h3>
+<p>Save beaches, attractions and businesses while exploring the website.</p>
+<div id="favoritesList" class="saved-list"></div>
+<div class="actions">
+<button class="btn small outline" id="clearFavorites">Clear Favorites</button>
+</div>
+</article>
+
+<article class="card">
+<div class="icon">🧳</div>
+<h3>Vacation Packing Checklist</h3>
+<div id="packingList"></div>
+<button class="btn small outline" id="resetPacking">Reset Checklist</button>
+</article>
+
+</div>
+<div class="info">
+Your trip plans, favorites, arrival date and checklist are stored in your current browser. They are not uploaded to ArubaCam.com or synchronized across devices. You can copy or share your itinerary.
+</div>
+</div>
+</section>
+
+<section id="essentials" class="soft">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Know Before You Go</div>
+<h2>🧳 Aruba Travel Essentials</h2>
+<p>Helpful information for first-time and returning visitors.</p>
+</div>
+<div class="grid">
+<article class="card">
+<div class="icon">🇦🇼</div>
+<h3>About Aruba</h3>
+<p>Aruba is a constituent country within the Kingdom of the Netherlands, located in the southern Caribbean.</p>
+<p><strong>Capital:</strong> Oranjestad</p>
+<p><strong>Time zone:</strong> Atlantic Standard Time, UTC−4, year-round.</p>
+</article>
+<article class="card">
+<div class="icon">🗣️</div>
+<h3>Languages</h3>
+<p>Dutch and Papiamento are official languages. English and Spanish are also widely spoken.</p>
+<p><strong>Bon Bini:</strong> Welcome!</p>
+<p><strong>Danki:</strong> Thank you!</p>
+</article>
+<article class="card">
+<div class="icon">💳</div>
+<h3>Money & Payments</h3>
+<p>The official currency is the Aruban florin (AWG). US dollars are widely accepted in tourist areas.</p>
+<p>Confirm exchange rates and payment policies before purchasing.</p>
+</article>
+<article class="card">
+<div class="icon">🛂</div>
+<h3>Entry Requirements</h3>
+<p>Passport, visa, immigration and ED Card requirements depend on nationality and travel circumstances.</p>
+<a class="btn small" href="https://edcardaruba.aw/" target="_blank" rel="noopener noreferrer">Official ED Card Website</a>
+</article>
+<article class="card">
+<div class="icon">🔌</div>
+<h3>Electricity</h3>
+<p>Many accommodations use North American-style electrical outlets and approximately 110–127 volt power.</p>
+<p>Confirm compatibility with your accommodation and devices.</p>
+</article>
+<article class="card">
+<div class="icon">🚗</div>
+<h3>Driving in Aruba</h3>
+<p>Vehicles travel on the right side of the road. Rental requirements and insurance policies vary.</p>
+<p>Use authorized roads and follow local traffic regulations.</p>
+</article>
+<article class="card">
+<div class="icon">☀️</div>
+<h3>Sun & Climate</h3>
+<p>Aruba has a warm, relatively dry tropical climate with frequent trade winds.</p>
+<p>Bring sunscreen, drinking water, protective clothing and sunglasses.</p>
+</article>
+<article class="card">
+<div class="icon">🌊</div>
+<h3>Beach Safety</h3>
+<p>Check local conditions before swimming, snorkeling or participating in water sports.</p>
+<p>Strong currents, waves and changing weather can create hazards.</p>
+</article>
+</div>
+<div class="center" style="margin-top:25px">
+<a class="btn" href="https://www.aruba.com/us" target="_blank" rel="noopener noreferrer">Official Aruba Tourism Website</a>
+<a class="btn outline" href="https://www.government.aw/" target="_blank" rel="noopener noreferrer">Government of Aruba</a>
+</div>
+</div>
+</section>
+
+<section id="news">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Stay Connected to the Island</div>
+<h2>📰 Aruba News & Information</h2>
+<p>Visit local news publishers and search for current Aruba developments.</p>
+</div>
+<div class="grid">
+<article class="card">
+<div class="icon">📰</div>
+<h3>Aruba Today</h3>
+<p>English-language island news and visitor information.</p>
+<a class="btn" href="https://www.arubatoday.com/" target="_blank" rel="noopener noreferrer">Read Aruba Today</a>
+</article>
+<article class="card">
+<div class="icon">🌐</div>
+<h3>24ora</h3>
+<p>Local Aruba news and community coverage.</p>
+<a class="btn" href="https://24ora.com/" target="_blank" rel="noopener noreferrer">Visit 24ora</a>
+</article>
+<article class="card">
+<div class="icon">📢</div>
+<h3>Aruba News Search</h3>
+<p>Find recent news coverage from multiple publishers.</p>
+<a class="btn" href="https://news.google.com/search?q=Aruba" target="_blank" rel="noopener noreferrer">Search Current News</a>
+</article>
+<article class="card">
+<div class="icon">🏛️</div>
+<h3>Government Information</h3>
+<p>Official announcements and government resources.</p>
+<a class="btn" href="https://www.government.aw/" target="_blank" rel="noopener noreferrer">Official Government Website</a>
+</article>
+</div>
+</div>
+</section>
+
+<section id="assistance" class="white-section">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Helpful Visitor Resources</div>
+<h2>🏥 Visitor Assistance</h2>
+<p>Find essential services while visiting Aruba.</p>
+</div>
+<div class="grid">
+<article class="card emergency">
+<div class="icon">🚑</div>
+<h3>Emergency Assistance</h3>
+<p><strong>Emergency services: 911</strong></p>
+<p>For an immediate emergency, contact local emergency services directly.</p>
+<a class="btn" href="tel:911">Call 911</a>
+</article>
+<article class="card">
+<div class="icon">🏥</div>
+<h3>Hospital</h3>
+<p>Dr. Horacio E. Oduber Hospital.</p>
+<a class="btn" href="https://www.google.com/maps/search/Dr+Horacio+E+Oduber+Hospital+Aruba/" target="_blank" rel="noopener noreferrer">Hospital Location</a>
+</article>
+<article class="card">
+<div class="icon">💊</div>
+<h3>Pharmacies</h3>
+<p>Find pharmacies and medication-related services.</p>
+<a class="btn" href="https://www.google.com/maps/search/pharmacy+Aruba/" target="_blank" rel="noopener noreferrer">Find Pharmacies</a>
+</article>
+<article class="card">
+<div class="icon">🩺</div>
+<h3>Medical Clinics</h3>
+<p>Find local doctors and medical facilities.</p>
+<a class="btn" href="https://www.google.com/maps/search/medical+clinic+Aruba/" target="_blank" rel="noopener noreferrer">Find Medical Services</a>
+</article>
+<article class="card">
+<div class="icon">🏛️</div>
+<h3>Consular Assistance</h3>
+<p>Contact the appropriate diplomatic or consular office for your nationality.</p>
+<a class="btn" href="https://travel.state.gov/" target="_blank" rel="noopener noreferrer">US Travel Information</a>
+</article>
+<article class="card">
+<div class="icon">ℹ️</div>
+<h3>Tourist Information</h3>
+<p>Access official Aruba visitor information and tourism resources.</p>
+<a class="btn" href="https://www.aruba.com/us" target="_blank" rel="noopener noreferrer">Aruba Tourism</a>
+</article>
+</div>
+</div>
+</section>
+
+<div class="banner">
+<h2>Discover Aruba Before You Arrive</h2>
+<p>From beautiful beaches and Caribbean sunsets to island adventures and unforgettable vacations, ArubaCam.com is your window to paradise.</p>
+<a class="btn gold" href="#live">Watch Aruba Webcams</a>
+<a class="btn white" href="#planner">Plan Your Vacation</a>
+</div>
+
+<section id="contact">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Let's Connect</div>
+<h2>Business & Partnership Opportunities</h2>
+<p>Connect your business with travelers interested in Aruba.</p>
+</div>
+<div class="grid" id="contactGrid"></div>
+<div class="card center" style="margin-top:25px">
+<h3>Contact ArubaCam.com</h3>
+<p>Business inquiries, website suggestions, camera submissions and general information.</p>
+<a href="mailto:ALL4aim@hotmail.com" style="font-size:1.15em;font-weight:bold;overflow-wrap:anywhere">ALL4aim@hotmail.com</a>
+</div>
+</div>
+</section>
+
+<section class="white-section">
+<div class="container">
+<div class="section-title">
+<h2>Trusted Aruba Resources</h2>
+<p>Direct access to official island information.</p>
+</div>
+<div class="grid">
+<a class="quick" href="https://www.aruba.com/us" target="_blank" rel="noopener noreferrer"><span>🇦🇼</span>Aruba Tourism</a>
+<a class="quick" href="https://www.government.aw/" target="_blank" rel="noopener noreferrer"><span>🏛️</span>Government of Aruba</a>
+<a class="quick" href="https://www.airportaruba.com/" target="_blank" rel="noopener noreferrer"><span>✈️</span>Aruba Airport</a>
+<a class="quick" href="https://www.arubaports.com/main/" target="_blank" rel="noopener noreferrer"><span>🚢</span>Aruba Ports</a>
+<a class="quick" href="https://www.meteo.aw/" target="_blank" rel="noopener noreferrer"><span>🌤️</span>Aruba Meteorology</a>
+<a class="quick" href="https://edcardaruba.aw/" target="_blank" rel="noopener noreferrer"><span>🛂</span>Aruba ED Card</a>
+</div>
+</div>
+</section>
+
+</main>
 
 <footer>
-
-<div class="brand">
-ArubaCam.com
+<div class="logo">Aruba<span>Cam</span>.com</div>
+<p style="color:#ffd447;font-size:1.2em;font-weight:bold">Your Window to Paradise</p>
+<p>See Aruba Live. Explore Aruba. Experience Aruba.</p>
+<p>Your Independent Aruba Travel & Tourism Guide</p>
+<div class="footer-links">
+<a href="#live">Webcams</a>
+<a href="#beaches">Beaches</a>
+<a href="#directory">Directory</a>
+<a href="#travel">Travel</a>
+<a href="#planner">Trip Planner</a>
+<a href="#contact">Contact</a>
 </div>
-
-<p>
-SEE ARUBA LIVE
-</p>
-
-<p>
-Beaches • Weather • Webcams • Cruise Ships • Island Life
-</p>
-
-<p style="font-size:12px;margin-top:20px;">
-© <span id="year"></span> ArubaCam.com
-</p>
-
+<div class="footer-links">
+<a href="#privacy" data-legal="privacy">Privacy Policy</a>
+<a href="#terms" data-legal="terms">Terms of Use</a>
+<a href="#disclaimer" data-legal="disclaimer">Disclaimer</a>
+<a href="#accessibility" data-legal="accessibility">Accessibility</a>
+</div>
+<small>ArubaCam.com is an independent informational website and is not an official government or tourism authority website.</small>
+<small>Third-party trademarks, webcam feeds and content belong to their respective owners.</small>
+<p style="margin-top:20px">© <span id="year"></span> ArubaCam.com</p>
 </footer>
 
+<button id="backTop" aria-label="Back to top">↑</button>
+
+<dialog id="legalDialog">
+<button class="btn small dialog-close" id="closeDialog">Close ✕</button>
+<div id="legalContent"></div>
+</dialog>
 
 <script>
+"use strict";
 
-/* COPYRIGHT YEAR */
+const $=id=>document.getElementById(id);
 
-document.getElementById("year").textContent =
-new Date().getFullYear();
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
 
+const mapsURL=name=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" Aruba");
 
-/* ARUBA LIVE CLOCK */
+const directionsURL=name=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(name+" Aruba");
 
-function updateArubaTime(){
+const tourismURL="https://www.aruba.com/us";
 
-    const now = new Date();
+const cameraDirectory="https://www.aruba.com/us/live-webcams-and-channels";
 
-    const time = new Intl.DateTimeFormat(
-        "en-US",
-        {
-            timeZone:"America/Aruba",
-            hour:"numeric",
-            minute:"2-digit",
-            second:"2-digit",
-            hour12:true
-        }
-    ).format(now);
+const email="ALL4aim@hotmail.com";
 
-    document.getElementById("arubaTime").textContent = time;
-
-    document.getElementById("dashboardTime").textContent = time;
+function readStore(key,fallback){
+try{
+const value=localStorage.getItem("arubacam_"+key);
+return value===null?fallback:JSON.parse(value);
+}catch(e){return fallback;}
 }
 
-updateArubaTime();
+function saveStore(key,value){
+try{
+localStorage.setItem("arubacam_"+key,JSON.stringify(value));
+return true;
+}catch(e){
+return false;
+}
+}
 
-setInterval(updateArubaTime,1000);
+function externalLink(url,label,style="btn"){
+return `<a class="${style}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`;
+}
 
+$("year").textContent=new Date().getFullYear();
 
-/* LIVE WEATHER
-   Uses Open-Meteo.
-   No API key is required for basic use.
-*/
+$("menuButton").addEventListener("click",()=>{
+const open=$("navigation").classList.toggle("open");
+$("menuButton").setAttribute("aria-expanded",String(open));
+});
+
+document.querySelectorAll("#navigation a").forEach(a=>{
+a.addEventListener("click",()=>{
+$("navigation").classList.remove("open");
+$("menuButton").setAttribute("aria-expanded","false");
+});
+});
+
+function accessibility(){
+const large=readStore("largeText",false);
+const contrast=readStore("contrast",false);
+document.body.classList.toggle("large-text",large);
+document.body.classList.toggle("contrast",contrast);
+$("textToggle").setAttribute("aria-pressed",String(large));
+$("contrastToggle").setAttribute("aria-pressed",String(contrast));
+}
+
+$("textToggle").onclick=()=>{
+const active=document.body.classList.toggle("large-text");
+saveStore("largeText",active);
+$("textToggle").setAttribute("aria-pressed",String(active));
+};
+
+$("contrastToggle").onclick=()=>{
+const active=document.body.classList.toggle("contrast");
+saveStore("contrast",active);
+$("contrastToggle").setAttribute("aria-pressed",String(active));
+};
+
+accessibility();
+
+$("backTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+function updateClock(){
+const now=new Date();
+const time=new Intl.DateTimeFormat("en-US",{
+timeZone:"America/Aruba",
+hour:"numeric",
+minute:"2-digit",
+second:"2-digit",
+hour12:true
+}).format(now);
+$("topTime").textContent=time;
+$("currentTime").textContent=time;
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+function arubaDate(){
+return new Intl.DateTimeFormat("en-CA",{
+timeZone:"America/Aruba",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}).format(new Date());
+}
+
+function formatLocalTime(value){
+if(!value)return "--";
+const match=value.match(/T(\d{2}):(\d{2})/);
+if(!match)return "--";
+const h=Number(match[1]);
+return `${h%12||12}:${match[2]} ${h>=12?"PM":"AM"}`;
+}
+
+function weatherSymbol(code){
+if(code===0)return "☀️";
+if(code===1||code===2)return "🌤️";
+if(code===3)return "☁️";
+if(code===45||code===48)return "🌫️";
+if(code>=95)return "⛈️";
+if(code>=51)return "🌧️";
+return "🌤️";
+}
+
+function windDirection(degrees){
+if(!Number.isFinite(degrees))return "";
+return ["N","NE","E","SE","S","SW","W","NW"][Math.round(degrees/45)%8];
+}
+
+let weatherBusy=false;
 
 async function loadWeather(){
+if(weatherBusy)return;
+weatherBusy=true;
+$("refreshWeather").disabled=true;
 
-    const url =
-    "https://api.open-meteo.com/v1/forecast?latitude=12.5211&longitude=-69.9683&current=temperature_2m,wind_speed_10m&daily=sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FAruba&forecast_days=1";
+const url="https://api.open-meteo.com/v1/forecast?latitude=12.5211&longitude=-69.9683&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FAruba&forecast_days=7";
 
-    try{
+try{
+const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+if(!response.ok)throw new Error("Weather unavailable");
 
-        const response = await fetch(url);
+const data=await response.json();
+const c=data.current;
+const d=data.daily;
 
-        if(!response.ok){
-            throw new Error("Weather unavailable");
-        }
+if(!c||!d)throw new Error("Missing weather");
 
-        const data = await response.json();
+const temp=Math.round(c.temperature_2m)+"°F";
+const wind=Math.round(c.wind_speed_10m)+" mph "+windDirection(c.wind_direction_10m);
 
-        const temp =
-        Math.round(data.current.temperature_2m) + "°F";
+$("topTemp").textContent=temp;
+$("currentTemp").textContent=temp;
+$("topWind").textContent=wind;
+$("currentWind").textContent=wind;
+$("humidity").textContent=c.relative_humidity_2m+"%";
+$("sunrise").textContent=formatLocalTime(d.sunrise[0]);
+$("sunset").textContent=formatLocalTime(d.sunset[0]);
 
-        const wind =
-        Math.round(data.current.wind_speed_10m) + " mph";
+$("weatherUpdated").textContent="Weather model data: "+c.time.replace("T"," ")+" Aruba local time";
 
-        document.getElementById("temperature").textContent =
-        temp;
+$("forecast").innerHTML=d.time.map((day,i)=>{
+const date=new Date(day+"T12:00:00Z");
+const label=new Intl.DateTimeFormat("en-US",{
+weekday:"short",month:"short",day:"numeric",timeZone:"UTC"
+}).format(date);
 
-        document.getElementById("wind").textContent =
-        "Wind " + wind;
+return `<div class="forecast">
+<strong>${escapeHTML(label)}</strong>
+<span class="weather-icon">${weatherSymbol(d.weather_code[i])}</span>
+<strong>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°F</strong>
+<small>Rain chance: ${d.precipitation_probability_max[i]??"--"}%</small>
+<small>Max wind: ${Math.round(d.wind_speed_10m_max[i])} mph</small>
+<small>Sunset: ${formatLocalTime(d.sunset[i])}</small>
+</div>`;
+}).join("");
 
-        document.getElementById("dashboardTemp").textContent =
-        temp;
-
-        document.getElementById("dashboardWind").textContent =
-        wind;
-
-
-        if(
-            data.daily &&
-            data.daily.sunset &&
-            data.daily.sunset.length
-        ){
-
-            const sunsetDate =
-            new Date(data.daily.sunset[0]);
-
-            const sunset =
-            new Intl.DateTimeFormat(
-                "en-US",
-                {
-                    timeZone:"America/Aruba",
-                    hour:"numeric",
-                    minute:"2-digit",
-                    hour12:true
-                }
-            ).format(sunsetDate);
-
-            document.getElementById("sunset").textContent =
-            sunset;
-        }
-
-    }
-
-    catch(error){
-
-        document.getElementById("temperature").textContent =
-        "Weather unavailable";
-
-        document.getElementById("wind").textContent =
-        "";
-
-        document.getElementById("dashboardTemp").textContent =
-        "Unavailable";
-
-        document.getElementById("dashboardWind").textContent =
-        "Unavailable";
-
-        document.getElementById("sunset").textContent =
-        "Unavailable";
-    }
+}catch(error){
+$("topTemp").textContent="Weather unavailable";
+$("topWind").textContent="";
+["currentTemp","currentWind","humidity","sunrise","sunset"].forEach(id=>$(id).textContent="Unavailable");
+$("weatherUpdated").textContent="Weather service temporarily unavailable.";
+$("forecast").innerHTML='<div class="forecast">Forecast temporarily unavailable. Please use the official weather link below.</div>';
+}finally{
+weatherBusy=false;
+$("refreshWeather").disabled=false;
+}
 }
 
+$("refreshWeather").onclick=loadWeather;
 loadWeather();
-
-/* Refresh weather every 15 minutes */
-
 setInterval(loadWeather,900000);
 
+const cameras=[
+{
+name:"Bucuti & Tara Beach Resort",
+location:"Eagle Beach",
+category:"Beach",
+icon:"🏖️",
+style:"sunset",
+description:"Explore beach and ocean views from the Eagle Beach resort area.",
+url:"https://www.earthcam.com/cams/aruba/eaglebeach/",
+provider:"EarthCam",
+direct:true
+},
+{
+name:"Playa Linda Beach Camera",
+location:"Palm Beach",
+category:"Beach",
+icon:"🌴",
+style:"green",
+description:"Visit the resort's webcam page for beach and ocean camera options.",
+url:"https://www.playalinda.com/webcams/",
+provider:"Playa Linda Beach Resort",
+direct:true
+},
+{
+name:"Playa Linda Pool Deck",
+location:"Palm Beach",
+category:"Resort",
+icon:"🏊",
+style:"green",
+description:"Select the pool deck camera on the resort's webcam page when available.",
+url:"https://www.playalinda.com/webcams/",
+provider:"Playa Linda Beach Resort",
+direct:true
+},
+{
+name:"Costa Linda Beach Resort",
+location:"Eagle Beach",
+category:"Ocean",
+icon:"🌊",
+style:"sunset",
+description:"Look for Costa Linda's sea-view camera through Aruba Tourism.",
+url:cameraDirectory,
+provider:"Aruba Tourism webcam directory",
+direct:false
+},
+{
+name:"Amsterdam Manor",
+location:"Eagle Beach",
+category:"Beach",
+icon:"🌅",
+style:"sunset",
+description:"Explore available beach and sunset webcam listings.",
+url:cameraDirectory,
+provider:"Aruba Tourism webcam directory",
+direct:false
+},
+{
+name:"Aruba Marriott Area",
+location:"Palm Beach",
+category:"Resort",
+icon:"🏨",
+style:"green",
+description:"Check the official camera directory for available Marriott-area views.",
+url:cameraDirectory,
+provider:"Aruba Tourism webcam directory",
+direct:false
+},
+{
+name:"Casa del Mar Beach Resort",
+location:"Druif Beach",
+category:"Resort",
+icon:"🏝️",
+style:"green",
+description:"Find available resort and pool camera listings.",
+url:cameraDirectory,
+provider:"Aruba Tourism webcam directory",
+direct:false
+},
+{
+name:"Druif Beach Resort Area",
+location:"Druif Beach",
+category:"Beach",
+icon:"🏖️",
+style:"",
+description:"Discover public camera options around the low-rise resort area.",
+url:cameraDirectory,
+provider:"Aruba Tourism webcam directory",
+direct:false
+},
+{
+name:"La Cabana Beach Resort",
+location:"Eagle Beach",
+category:"Resort",
+icon:"🌴",
+style:"green",
+description:"Check the island camera directory for available resort views.",
+url:cameraDirectory,
+provider:"Aruba Tourism webcam directory",
+direct:false
+},
+{
+name:"Aruba Sunset Views",
+location:"Western Coast",
+category:"Ocean",
+icon:"🌇",
+style:"sunset",
+description:"Explore beach cameras overlooking Aruba's western coastline.",
+url:"https://www.earthcam.com/",
+provider:"EarthCam camera directory",
+direct:false
+},
+{
+name:"Oranjestad Harbor",
+location:"Oranjestad",
+category:"Harbor",
+icon:"🚢",
+style:"port",
+description:"Search for publicly available Aruba harbor and cruise port webcams.",
+url:"https://www.google.com/search?q=Aruba+Oranjestad+harbor+live+webcam",
+provider:"External camera search",
+direct:false
+},
+{
+name:"Official Aruba Webcam Directory",
+location:"Islandwide",
+category:"Directory",
+icon:"📹",
+style:"",
+description:"Discover webcams listed by Aruba's official tourism organization.",
+url:cameraDirectory,
+provider:"Aruba Tourism",
+direct:false
+},
+{
+name:"EarthCam",
+location:"Aruba and Worldwide",
+category:"Directory",
+icon:"🌎",
+style:"port",
+description:"Browse publicly available travel and destination webcams.",
+url:"https://www.earthcam.com/",
+provider:"EarthCam",
+direct:false
+},
+{
+name:"SkylineWebcams",
+location:"Caribbean and Worldwide",
+category:"Directory",
+icon:"🎥",
+style:"",
+description:"Search the provider's international webcam collection for Aruba views.",
+url:"https://www.skylinewebcams.com/",
+provider:"SkylineWebcams",
+direct:false
+},
+{
+name:"Windy Webcam Explorer",
+location:"Aruba and Caribbean",
+category:"Directory",
+icon:"🌐",
+style:"port",
+description:"Explore weather-related webcam locations on Windy's map.",
+url:"https://www.windy.com/",
+provider:"Windy",
+direct:false
+}
+];
 
-/* ARUBA SEARCH */
+function renderCameras(filter="All"){
+const list=cameras.filter(c=>filter==="All"||c.category===filter);
 
-function searchAruba(){
+$("cameraCount").textContent=list.length+" camera sources and discovery links";
 
-    const input =
-    document.getElementById("arubaSearch");
-
-    const query =
-    input.value.trim();
-
-    if(!query){
-        input.focus();
-        return;
-    }
-
-    const url =
-    "https://www.google.com/maps/search/" +
-    encodeURIComponent(query + " Aruba");
-
-    window.open(url,"_blank","noopener");
+$("cameraGrid").innerHTML=list.map(c=>`
+<article class="card camera">
+<div class="camera-art ${c.style}">
+<span class="camera-label">${c.direct?"PUBLIC CAMERA PAGE":"CAMERA DISCOVERY"}</span>
+<span aria-hidden="true">${c.icon}</span>
+</div>
+<div class="camera-body">
+<h3>${escapeHTML(c.name)}</h3>
+<small>📍 ${escapeHTML(c.location)}</small>
+<p>${escapeHTML(c.description)}</p>
+<small>Source: ${escapeHTML(c.provider)}</small>
+${externalLink(c.url,c.direct?"Open Webcam Page":"Explore Camera Options")}
+</div>
+</article>`).join("");
 }
 
+$("cameraFilters").addEventListener("click",event=>{
+const button=event.target.closest("button[data-filter]");
+if(!button)return;
+document.querySelectorAll("#cameraFilters button").forEach(b=>{
+b.classList.toggle("active",b===button);
+b.setAttribute("aria-pressed",String(b===button));
+});
+renderCameras(button.dataset.filter);
+});
 
-/* ENTER KEY SEARCH */
+renderCameras();
 
-document
-.getElementById("arubaSearch")
-.addEventListener(
-    "keydown",
-    function(event){
+const beaches=[
+["Eagle Beach","Eagle Beach","Wide white-sand beach, famous fofoti trees and beautiful sunsets.",12.5491,-70.0574,"🏖️"],
+["Palm Beach","Noord","Popular resort beach with restaurants, water sports and hotels.",12.5721,-70.0469,"🌴"],
+["Baby Beach","San Nicolas","Picturesque shallow lagoon. Stay within safe swimming areas.",12.4147,-69.8793,"🌊"],
+["Arashi Beach","Noord","Northern beach popular for coastal scenery and snorkeling in suitable conditions.",12.6100,-70.0530,"🤿"],
+["Boca Catalina","Noord","Small coastal area popular with snorkelers.",12.6007,-70.0525,"🐠"],
+["Malmok Beach","Noord","Rocky coastline with snorkeling opportunities when conditions permit.",12.5934,-70.0500,"🐚"],
+["Druif Beach","Oranjestad","Relaxing beach near Aruba's low-rise resort district.",12.5300,-70.0520,"☀️"],
+["Manchebo Beach","Eagle Beach Area","Broad sandy shoreline and relaxing resort surroundings.",12.5417,-70.0600,"🌅"],
+["Rodgers Beach","San Nicolas","Southern coastal beach near Baby Beach.",12.4166,-69.8885,"🏝️"],
+["Surfside Beach","Oranjestad","Beach near downtown and the airport.",12.5093,-70.0254,"✈️"],
+["Boca Grandi","San Nicolas","Windy coastline known for kiteboarding. Not a general swimming beach.",12.4324,-69.8791,"🪁"],
+["Andicuri Beach","Eastern Aruba","Rugged coastal scenery with potentially hazardous surf and currents.",12.5373,-69.9556,"🌊"]
+];
 
-        if(event.key === "Enter"){
-            searchAruba();
-        }
+const attractions=[
+["California Lighthouse","Noord","Historic lighthouse with panoramic coastal scenery. Tower admission may cost extra.",12.6139,-70.0517,"🗼"],
+["Alto Vista Chapel","Noord","Historic chapel surrounded by peaceful desert scenery.",12.5824,-70.0130,"⛪"],
+["Arikok National Park","Eastern Aruba","Protected landscapes, caves, trails and coastal scenery. Admission fees apply.",12.4934,-69.9415,"🌵"],
+["Natural Pool - Conchi","Arikok National Park","Remote natural rock pool. Access and swimming depend on conditions and park rules.",12.5250,-69.9290,"🌊"],
+["Ayo Rock Formations","Central Aruba","Large rock formations and historic landscape.",12.5363,-69.9660,"🪨"],
+["Casibari Rock Formations","Central Aruba","Distinctive rock formations with island views.",12.5332,-69.9951,"🪨"],
+["Bushiribana Gold Mill Ruins","Northern Coast","Historic gold mill ruins along Aruba's rugged coastline.",12.5537,-69.9619,"🏛️"],
+["Natural Bridge Area","Northern Coast","Coastal rock formations and the site of the former Natural Bridge.",12.5418,-69.9581,"🌉"],
+["San Nicolas Street Art","San Nicolas","Colorful murals and local art throughout the downtown district.",12.4347,-69.9088,"🎨"],
+["Oranjestad Downtown","Oranjestad","Colorful architecture, shopping and historic streets.",12.5190,-70.0370,"🏘️"],
+["Fort Zoutman","Oranjestad","Historic fort and museum. Admission may apply.",12.5181,-70.0358,"🏰"],
+["National Archaeological Museum Aruba","Oranjestad","Discover Aruba's archaeological history and cultural heritage.",12.5210,-70.0392,"🏺"],
+["The Butterfly Farm","Palm Beach","Tropical butterfly attraction. Admission fees apply.",12.5640,-70.0482,"🦋"],
+["Donkey Sanctuary Aruba","Santa Cruz","Animal sanctuary dedicated to Aruba's donkeys. Donations may be encouraged.",12.5080,-69.9660,"🐴"],
+["Philip's Animal Garden","Noord","Animal rescue attraction. Admission and operating hours may vary.",12.5720,-70.0100,"🐾"],
+["Hooiberg","Central Aruba","Distinctive hill with a steep stairway and panoramic views.",12.5195,-69.9952,"⛰️"],
+["Quadirikiri Cave","Arikok National Park","Natural cave within the national park. Check access and admission requirements.",12.4790,-69.9090,"🦇"],
+["Fontein Cave","Arikok National Park","Historic cave and protected natural attraction.",12.4900,-69.9120,"🪨"]
+];
 
-    }
-);
+let favorites=readStore("favorites",[]);
+if(!Array.isArray(favorites))favorites=[];
+
+function favoriteButton(name,category){
+return `<button class="btn small outline favorite-button" data-name="${escapeHTML(name)}" data-type="${escapeHTML(category)}">♡ Save</button>`;
+}
+
+function placeCard(item,category){
+const [name,location,description,lat,lon,icon]=item;
+
+return `<article class="card">
+<div class="icon" aria-hidden="true">${icon}</div>
+<h3>${escapeHTML(name)}</h3>
+<p><strong>📍 ${escapeHTML(location)}</strong></p>
+<p>${escapeHTML(description)}</p>
+<div class="actions">
+${externalLink(directionsURL(name),"Directions","btn small")}
+${favoriteButton(name,category)}
+</div>
+</article>`;
+}
+
+$("beachGrid").innerHTML=beaches.map(p=>placeCard(p,"Beaches")).join("");
+$("attractionGrid").innerHTML=attractions.map(p=>placeCard(p,"Attractions")).join("");
+
+const freeActivities=[
+["Eagle Beach Sunset","Watch the Caribbean sunset from the public beach.","🌅"],
+["Palm Beach Walk","Enjoy a walk along publicly accessible beachfront areas.","🚶"],
+["Oranjestad Downtown","Explore colorful buildings and public streets.","🏘️"],
+["San Nicolas Murals","Discover outdoor street art and murals.","🎨"],
+["Alto Vista Chapel","Visit the chapel grounds when public access is permitted.","⛪"],
+["California Lighthouse Grounds","Enjoy surrounding coastal views without entering paid facilities.","🗼"],
+["Ayo Rock Formations","Explore accessible public areas around the rock formations.","🪨"],
+["Casibari Rock Formations","Discover the island's distinctive rock landscape.","⛰️"],
+["Bushiribana Gold Mill Ruins","Explore the historic surroundings where access is permitted.","🏛️"],
+["Baby Beach","Enjoy public beach access and lagoon scenery.","🏖️"],
+["Hooiberg","Explore the public stairway if physically able and conditions are safe.","🥾"],
+["Aruba Webcams","Experience the island through public webcam providers from anywhere.","📹"]
+];
+
+$("freeGrid").innerHTML=freeActivities.map(([name,description,icon])=>`
+<article class="card">
+<div class="icon">${icon}</div>
+<h3>${escapeHTML(name)}</h3>
+<p>${escapeHTML(description)}</p>
+<div class="actions">
+${name==="Aruba Webcams"?'<a class="btn small" href="#live">Watch Cameras</a>':externalLink(mapsURL(name),"Find Location","btn small")}
+${favoriteButton(name,"Free Activities")}
+</div>
+</article>`).join("");
+
+const businesses=[
+["Bucuti & Tara Beach Resort","Hotels","Eagle Beach","https://www.bucuti.com/"],
+["Amsterdam Manor Beach Resort","Hotels","Eagle Beach","https://www.amsterdammanor.com/"],
+["Playa Linda Beach Resort","Hotels","Palm Beach","https://www.playalinda.com/"],
+["Costa Linda Beach Resort","Hotels","Eagle Beach","https://www.costalinda-aruba.com/"],
+["Manchebo Beach Resort & Spa","Hotels","Manchebo Beach","https://www.manchebo.com/"],
+["Divi Aruba All Inclusive","Hotels","Druif Beach","https://www.diviaruba.com/"],
+["Tamarijn Aruba All Inclusive","Hotels","Druif Beach","https://www.tamarijnaruba.com/"],
+["Boardwalk Boutique Hotel Aruba","Hotels","Noord","https://www.boardwalkaruba.com/"],
+["Aruba Marriott Resort","Hotels","Palm Beach",""],
+["The Ritz-Carlton Aruba","Hotels","Palm Beach",""],
+["Hyatt Regency Aruba Resort","Hotels","Palm Beach",""],
+["Hilton Aruba Caribbean Resort","Hotels","Palm Beach",""],
+["Barcelo Aruba","Hotels","Palm Beach",""],
+["Holiday Inn Resort Aruba","Hotels","Palm Beach",""],
+["Renaissance Wind Creek Aruba Resort","Hotels","Oranjestad",""],
+["La Cabana Beach Resort","Hotels","Eagle Beach",""],
+["Eagle Aruba Resort","Hotels","Eagle Beach",""],
+["Casa del Mar Beach Resort","Hotels","Druif Beach",""],
+["Divi Village Golf & Beach Resort","Hotels","Oranjestad",""],
+["Radisson Blu Aruba","Hotels","Palm Beach",""],
+["Courtyard by Marriott Aruba Resort","Hotels","Palm Beach",""],
+["Embassy Suites by Hilton Aruba Resort","Hotels","Noord",""],
+["MVC Eagle Beach","Hotels","Eagle Beach",""],
+["Ocean Z Boutique Hotel","Hotels","Malmok",""],
+["Aruba Blue Village","Hotels","Noord",""],
+["Wonders Boutique Hotel","Hotels","Oranjestad",""],
+["Flying Fishbone","Dining","Savaneta","https://www.flyingfishbone.com/"],
+["Barefoot Restaurant","Dining","Oranjestad","https://www.barefootaruba.com/"],
+["Passions on the Beach","Dining","Eagle Beach","https://www.amsterdammanor.com/"],
+["Elements Restaurant","Dining","Eagle Beach","https://www.bucuti.com/"],
+["Madame Janette","Dining","Noord",""],
+["Papiamento Restaurant","Dining","Noord",""],
+["Yemanja Woodfired Grill","Dining","Oranjestad",""],
+["The West Deck","Dining","Oranjestad",""],
+["Zeerovers","Dining","Savaneta",""],
+["The Old Cunucu House","Dining","Noord",""],
+["Gostoso Restaurant","Dining","Oranjestad",""],
+["Linda's Dutch Pancakes","Dining","Noord",""],
+["Dutch Pancakehouse","Dining","Oranjestad",""],
+["Eduardo's Beach Shack","Dining","Palm Beach",""],
+["The Kitchen Table","Dining","Eagle Beach Area",""],
+["Quinta del Carmen","Dining","Noord",""],
+["Atardi","Dining","Palm Beach",""],
+["Azzurro Ristorante Italiano","Dining","Palm Beach",""],
+["Gianni's Ristorante Italiano","Dining","Palm Beach",""],
+["Daniel's Steak and Chop","Dining","Palm Beach",""],
+["L.G. Smith's Steak & Chop House","Dining","Oranjestad",""],
+["El Gaucho Argentine Grill","Dining","Oranjestad",""],
+["Driftwood Restaurant","Dining","Oranjestad",""],
+["Wilhelmina Restaurant","Dining","Oranjestad",""],
+["Carte Blanche Restaurant","Dining","Aruba",""],
+["The Lazy Turtle","Dining","Palm Beach",""],
+["Wacky Wahoo's","Dining","Noord",""],
+["Red Fish Aruba","Dining","Oranjestad",""],
+["Faro Blanco Restaurant","Dining","California Lighthouse",""],
+["Terrazza Italiana","Dining","Eagle Beach",""],
+["Bugaloe Beach Bar & Grill","Dining","Palm Beach",""],
+["Moomba Beach Bar & Restaurant","Nightlife","Palm Beach",""],
+["Gusto Nightclub","Nightlife","Palm Beach",""],
+["The Casino at The Ritz-Carlton","Nightlife","Palm Beach",""],
+["Stellaris Casino","Nightlife","Palm Beach",""],
+["Alhambra Casino","Nightlife","Eagle Beach Area",""],
+["Wind Creek Crystal Casino","Nightlife","Oranjestad",""],
+["Glitz Casino","Nightlife","Eagle Beach",""],
+["Paseo Herencia","Shopping","Palm Beach",""],
+["Palm Beach Plaza Mall","Shopping","Palm Beach",""],
+["Renaissance Mall","Shopping","Oranjestad",""],
+["Renaissance Marketplace","Shopping","Oranjestad",""],
+["Royal Plaza Mall","Shopping","Oranjestad",""],
+["Super Food Plaza","Shopping","Bubali",""],
+["Ling & Sons Food Market","Shopping","Oranjestad",""],
+["Caya G.F. Betico Croes","Shopping","Oranjestad",""],
+["Aruba Aloe Factory & Museum","Shopping","Hato","https://arubaaloe.com/"],
+["De Palm Tours","Tours","Aruba","https://depalm.com/"],
+["ABC Tours Aruba","Tours","Aruba","https://abc-aruba.com/"],
+["Kini Kini Transfer & Tours","Tours","Aruba",""],
+["Jolly Pirates","Tours","Palm Beach",""],
+["Red Sail Sports Aruba","Tours","Palm Beach",""],
+["Pelican Adventures","Tours","Palm Beach",""],
+["Tranquilo Charters","Tours","Oranjestad",""],
+["Octopus Aruba","Tours","Palm Beach",""],
+["Aruba Watersports Center","Tours","Palm Beach",""],
+["Aruba Bob Snorkeling","Tours","Aruba",""],
+["Arubus","Transportation","Islandwide","https://arubus.com/"],
+["Queen Beatrix International Airport","Transportation","Oranjestad","https://www.airportaruba.com/"],
+["Aruba Ports Authority","Transportation","Oranjestad","https://www.arubaports.com/main/"],
+["Hertz Aruba","Transportation","Aruba",""],
+["Avis Aruba","Transportation","Aruba",""],
+["Budget Rent a Car Aruba","Transportation","Aruba",""],
+["Amigo Rent a Car","Transportation","Aruba",""],
+["Top Drive Aruba","Transportation","Aruba",""],
+["Dr. Horacio E. Oduber Hospital","Services","Oranjestad",""],
+["Aruba Tourism Authority","Services","Aruba","https://www.aruba.com/us"],
+["Aruba Meteorological Department","Services","Aruba","https://www.meteo.aw/"]
+];
+
+const directory=[
+...businesses.map(([name,category,location,url])=>({
+name,category,location,url,
+description:category==="Hotels"?"Accommodation and vacation information.":
+category==="Dining"?"Restaurant and dining information.":
+category==="Tours"?"Island excursions and visitor activities.":
+category==="Shopping"?"Shopping and retail information.":
+category==="Nightlife"?"Entertainment and nightlife information.":
+category==="Transportation"?"Travel and transportation services.":
+"Visitor services and island information."
+})),
+...beaches.map(p=>({
+name:p[0],category:"Beaches",location:p[1],description:p[2],url:""
+})),
+...attractions.map(p=>({
+name:p[0],category:"Attractions",location:p[1],description:p[2],url:""
+}))
+];
+
+const categoryIcons={
+Hotels:"🏨",
+Dining:"🍽️",
+Shopping:"🛍️",
+Nightlife:"🎶",
+Tours:"⛵",
+Transportation:"🚕",
+Beaches:"🏖️",
+Attractions:"🌴",
+Services:"ℹ️"
+};
+
+let directoryLimit=24;
+
+function renderDirectory(){
+const query=$("directorySearch").value.toLowerCase().trim();
+const category=$("directoryCategory").value;
+const words=query.split(/\s+/).filter(Boolean);
+
+const matches=directory.filter(p=>{
+const haystack=(p.name+" "+p.category+" "+p.location+" "+p.description).toLowerCase();
+return (category==="All"||category===p.category)&&words.every(w=>haystack.includes(w));
+});
+
+$("directoryCount").textContent=matches.length+" matching listings — showing "+Math.min(directoryLimit,matches.length);
+
+$("directoryGrid").innerHTML=matches.slice(0,directoryLimit).map(p=>`
+<article class="card">
+<div class="icon">${categoryIcons[p.category]||"📍"}</div>
+<h3>${escapeHTML(p.name)}</h3>
+<p><strong>${escapeHTML(p.category)} · ${escapeHTML(p.location)}</strong></p>
+<p>${escapeHTML(p.description)}</p>
+<div class="actions">
+${externalLink(p.url||mapsURL(p.name),p.url?"Visit Website":"Find Business","btn small")}
+${externalLink(directionsURL(p.name),"Directions","btn small outline")}
+${favoriteButton(p.name,p.category)}
+</div>
+</article>`).join("");
+
+if(!matches.length){
+$("directoryGrid").innerHTML='<div class="card">No matching listings. Try another search or use the Google Maps search below.</div>';
+}
+
+$("showMore").classList.toggle("hidden",matches.length<=directoryLimit);
+updateFavoriteButtons();
+}
+
+$("directorySearch").addEventListener("input",()=>{
+directoryLimit=24;
+renderDirectory();
+});
+
+$("directoryCategory").addEventListener("change",()=>{
+directoryLimit=24;
+renderDirectory();
+});
+
+$("directoryReset").onclick=()=>{
+$("directorySearch").value="";
+$("directoryCategory").value="All";
+directoryLimit=24;
+renderDirectory();
+};
+
+$("showMore").onclick=()=>{
+directoryLimit+=24;
+renderDirectory();
+};
+
+$("mapSearch").onclick=()=>{
+const query=$("directorySearch").value.trim()||
+($("directoryCategory").value==="All"?"tourist attractions":$("directoryCategory").value);
+window.open(mapsURL(query),"_blank","noopener,noreferrer");
+};
+
+$("heroSearch").addEventListener("submit",event=>{
+event.preventDefault();
+$("directorySearch").value=$("searchInput").value.trim();
+$("directoryCategory").value="All";
+directoryLimit=24;
+renderDirectory();
+$("directory").scrollIntoView({behavior:"smooth"});
+});
+
+document.querySelectorAll("[data-category]").forEach(link=>{
+link.addEventListener("click",()=>{
+$("directoryCategory").value=link.dataset.category;
+$("directorySearch").value="";
+directoryLimit=24;
+renderDirectory();
+});
+});
+
+function updateFavoriteButtons(){
+document.querySelectorAll(".favorite-button").forEach(button=>{
+const saved=favorites.some(f=>f.name===button.dataset.name);
+button.textContent=saved?"♥ Saved":"♡ Save";
+button.setAttribute("aria-pressed",String(saved));
+});
+}
+
+function renderFavorites(){
+$("favoritesList").innerHTML=favorites.length?favorites.map((f,i)=>`
+<div class="list-item">
+<div>
+<strong>${escapeHTML(f.name)}</strong>
+<small>${escapeHTML(f.category)}</small><br>
+<a href="${escapeHTML(mapsURL(f.name))}" target="_blank" rel="noopener noreferrer">View location</a>
+</div>
+<button class="btn small outline" data-remove-favorite="${i}" aria-label="Remove ${escapeHTML(f.name)}">Remove</button>
+</div>`).join(""):'<p class="muted">No favorites saved yet.</p>';
+
+updateFavoriteButtons();
+}
+
+function persistFavorites(){
+if(!saveStore("favorites",favorites)){
+alert("Browser storage is unavailable. Favorites will only remain during this visit.");
+}
+renderFavorites();
+}
+
+document.addEventListener("click",event=>{
+const button=event.target.closest(".favorite-button");
+
+if(button){
+const name=button.dataset.name;
+const index=favorites.findIndex(f=>f.name===name);
+
+if(index>=0)favorites.splice(index,1);
+else favorites.push({name,category:button.dataset.type});
+
+persistFavorites();
+}
+
+const remove=event.target.closest("[data-remove-favorite]");
+if(remove){
+favorites.splice(Number(remove.dataset.removeFavorite),1);
+persistFavorites();
+}
+});
+
+$("clearFavorites").onclick=()=>{
+if(favorites.length&&confirm("Remove all saved favorite places?")){
+favorites=[];
+persistFavorites();
+}
+};
+
+renderDirectory();
+renderFavorites();
+
+let islandMap=null;
+let markerLayer=null;
+let locationLayer=null;
+
+function initializeMap(){
+if(typeof L==="undefined"){
+$("map").innerHTML='<div style="padding:25px">Map service unavailable. Use the Google Maps link below.</div>';
+return;
+}
+
+try{
+islandMap=L.map("map",{scrollWheelZoom:false}).setView([12.5186,-69.9730],11);
+
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+maxZoom:19,
+attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(islandMap);
+
+markerLayer=L.layerGroup().addTo(islandMap);
+locationLayer=L.layerGroup().addTo(islandMap);
+renderMapMarkers("All");
+}catch(e){
+$("mapStatus").textContent="Map unavailable. Use Google Maps instead.";
+}
+}
+
+function renderMapMarkers(category){
+if(!islandMap||!markerLayer)return;
+markerLayer.clearLayers();
+
+const selected=category==="Beaches"?beaches:
+category==="Attractions"?attractions:
+[...beaches,...attractions];
+
+selected.forEach(p=>{
+const popup=`<strong>${escapeHTML(p[0])}</strong><br>
+${escapeHTML(p[1])}<br>
+${escapeHTML(p[2])}<br><br>
+<a href="${escapeHTML(directionsURL(p[0]))}" target="_blank" rel="noopener noreferrer">Get directions</a>`;
+
+L.marker([p[3],p[4]]).bindPopup(popup).addTo(markerLayer);
+});
+
+$("mapStatus").textContent=selected.length+" approximate locations displayed. Confirm exact access and directions before traveling.";
+}
+
+$("allMarkers").onclick=()=>renderMapMarkers("All");
+$("beachMarkers").onclick=()=>renderMapMarkers("Beaches");
+$("attractionMarkers").onclick=()=>renderMapMarkers("Attractions");
+
+$("resetMap").onclick=()=>{
+if(islandMap){
+islandMap.setView([12.5186,-69.9730],11);
+renderMapMarkers("All");
+}
+};
+
+$("locateMe").onclick=()=>{
+if(!islandMap||!navigator.geolocation){
+$("mapStatus").textContent="Location service is unavailable.";
+return;
+}
+
+$("mapStatus").textContent="Requesting your location...";
+
+navigator.geolocation.getCurrentPosition(position=>{
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
+
+locationLayer.clearLayers();
+
+L.circleMarker([lat,lon],{
+radius:9,
+color:"#fff",
+fillColor:"#007fa8",
+fillOpacity:1,
+weight:3
+}).addTo(locationLayer).bindPopup("Your approximate location").openPopup();
+
+islandMap.setView([lat,lon],13);
+$("mapStatus").textContent="Your current location is displayed. Select Reset Map to return to Aruba.";
+
+},()=>{
+$("mapStatus").textContent="Unable to access your location. Check your browser location permissions.";
+},{
+enableHighAccuracy:false,
+timeout:12000,
+maximumAge:60000
+});
+};
+
+initializeMap();
+
+const savedArrival=readStore("arrival","");
+$("arrivalDate").value=savedArrival;
+
+function updateCountdown(){
+const arrival=$("arrivalDate").value;
+
+if(!arrival){
+$("countdown").textContent="Set your arrival date";
+$("countdownMessage").textContent="Your vacation countdown will appear here.";
+return;
+}
+
+const today=arubaDate();
+
+const days=Math.round((
+Date.parse(arrival+"T00:00:00Z")-
+Date.parse(today+"T00:00:00Z")
+)/86400000);
+
+if(!Number.isFinite(days)){
+$("countdown").textContent="Choose a valid date";
+return;
+}
+
+if(days>0){
+$("countdown").textContent=days+" day"+(days===1?"":"s");
+$("countdownMessage").textContent="Until your Aruba vacation!";
+}else if(days===0){
+$("countdown").textContent="Bon Bini!";
+$("countdownMessage").textContent="Today is your Aruba arrival day.";
+}else{
+$("countdown").textContent="Enjoy your Aruba memories!";
+$("countdownMessage").textContent="Your selected arrival date has passed.";
+}
+}
+
+$("arrivalDate").addEventListener("change",updateCountdown);
+
+$("saveArrival").onclick=()=>{
+if(!$("arrivalDate").value){
+alert("Please choose your arrival date.");
+return;
+}
+const saved=saveStore("arrival",$("arrivalDate").value);
+updateCountdown();
+alert(saved?"Your arrival date has been saved.":"Date selected, but browser storage is unavailable.");
+};
+
+$("clearArrival").onclick=()=>{
+$("arrivalDate").value="";
+saveStore("arrival","");
+updateCountdown();
+};
+
+updateCountdown();
+setInterval(updateCountdown,60000);
+
+function convertCurrency(){
+const amount=Number($("currencyAmount").value);
+
+if(!Number.isFinite(amount)||amount<0){
+$("currencyResult").textContent="Enter a valid amount";
+return;
+}
+
+const usd=$("currencyDirection").value==="usd";
+const result=usd?amount*1.79:amount/1.79;
+
+$("currencyResult").textContent=result.toLocaleString("en-US",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+})+(usd?" AWG":" USD");
+}
+
+$("currencyAmount").addEventListener("input",convertCurrency);
+$("currencyDirection").addEventListener("change",convertCurrency);
+convertCurrency();
+
+let itinerary=readStore("itinerary",[]);
+if(!Array.isArray(itinerary))itinerary=[];
+
+function renderItinerary(){
+itinerary.sort((a,b)=>
+(a.date||"9999").localeCompare(b.date||"9999")||
+(a.time||"").localeCompare(b.time||""));
+
+$("itineraryList").innerHTML=itinerary.length?itinerary.map((item,i)=>`
+<div class="list-item">
+<div>
+<strong>${escapeHTML(item.name)}</strong>
+<small>${escapeHTML(item.date||"No date selected")} ${escapeHTML(item.time||"")}</small>
+${item.notes?`<p style="margin:4px 0;overflow-wrap:anywhere">${escapeHTML(item.notes)}</p>`:""}
+</div>
+<button class="btn small outline" data-remove-trip="${i}">Remove</button>
+</div>`).join(""):'<p class="muted">Your itinerary is empty. Add an activity to get started.</p>';
+}
+
+function persistItinerary(){
+if(!saveStore("itinerary",itinerary)){
+alert("Browser storage is unavailable. Your itinerary will only remain during this visit.");
+}
+renderItinerary();
+}
+
+$("itineraryForm").addEventListener("submit",event=>{
+event.preventDefault();
+
+const name=$("activityName").value.trim();
+
+if(!name)return;
+
+itinerary.push({
+name,
+date:$("activityDate").value,
+time:$("activityTime").value,
+notes:$("activityNotes").value.trim()
+});
+
+persistItinerary();
+event.target.reset();
+});
+
+$("itineraryList").addEventListener("click",event=>{
+const button=event.target.closest("[data-remove-trip]");
+if(!button)return;
+itinerary.splice(Number(button.dataset.removeTrip),1);
+persistItinerary();
+});
+
+$("clearTrip").onclick=()=>{
+if(itinerary.length&&confirm("Clear your entire saved itinerary?")){
+itinerary=[];
+persistItinerary();
+}
+};
+
+function tripText(){
+const arrival=$("arrivalDate").value;
+return [
+"MY ARUBA VACATION",
+"Created with ArubaCam.com",
+arrival?"Arrival: "+arrival:"",
+"",
+"ITINERARY",
+...itinerary.map(item=>[
+item.date,item.time,item.name,item.notes
+].filter(Boolean).join(" | ")),
+"",
+"FAVORITE PLACES",
+...favorites.map(f=>f.name+" ("+f.category+")"),
+"",
+"https://arubacam.com/"
+].join("\n");
+}
+
+async function copyText(text){
+try{
+await navigator.clipboard.writeText(text);
+alert("Copied successfully.");
+}catch(e){
+const area=document.createElement("textarea");
+area.value=text;
+area.style.position="fixed";
+area.style.left="-9999px";
+document.body.appendChild(area);
+area.select();
+
+let copied=false;
+
+try{copied=document.execCommand("copy");}catch(error){}
+
+area.remove();
+
+if(copied)alert("Copied successfully.");
+else window.prompt("Copy your trip plan:",text);
+}
+}
+
+$("copyTrip").onclick=()=>copyText(tripText());
+
+$("shareTrip").onclick=async()=>{
+const text=tripText();
+
+if(navigator.share){
+try{
+await navigator.share({title:"My Aruba Vacation",text});
+}catch(e){
+if(e.name!=="AbortError")copyText(text);
+}
+}else{
+copyText(text);
+}
+};
+
+renderItinerary();
+
+const packingItems=[
+"Passport and travel documents",
+"Aruba ED Card confirmation",
+"Flight and hotel confirmations",
+"Travel insurance information",
+"Prescription medications",
+"Sunscreen and sunglasses",
+"Swimwear and beach clothing",
+"Comfortable walking shoes",
+"Phone and charger",
+"Payment cards and cash",
+"Reusable water bottle",
+"Emergency contact information"
+];
+
+let packing=readStore("packing",{});
+
+if(!packing||typeof packing!=="object")packing={};
+
+function renderPacking(){
+$("packingList").innerHTML=packingItems.map((item,i)=>`
+<label style="display:flex;align-items:center;gap:10px;font-weight:normal;padding:7px 0">
+<input type="checkbox" data-pack="${i}" ${packing[i]?"checked":""} style="width:20px;height:20px;flex-shrink:0">
+<span>${escapeHTML(item)}</span>
+</label>`).join("");
+}
+
+$("packingList").addEventListener("change",event=>{
+if(event.target.matches("[data-pack]")){
+packing[event.target.dataset.pack]=event.target.checked;
+saveStore("packing",packing);
+}
+});
+
+$("resetPacking").onclick=()=>{
+packing={};
+saveStore("packing",packing);
+renderPacking();
+};
+
+renderPacking();
+
+const contactOptions=[
+["Business Listings","🏢","Submit your Aruba hotel, restaurant, shop or tourism business for consideration.","Business Listing Inquiry"],
+["Advertising Opportunities","📣","Discuss advertising and promotional opportunities on ArubaCam.com.","Advertising Inquiry"],
+["Strategic Partnerships","🤝","Explore partnerships with travel, hospitality and tourism organizations.","Strategic Partnership Inquiry"],
+["Webcam Partnerships","📹","Connect with ArubaCam.com if you operate a public island webcam.","Webcam Partnership Inquiry"],
+["Travel & Tourism Partners","✈️","Discuss potential travel referrals, tours and tourism collaborations.","Travel Partnership Inquiry"],
+["General Contact","✉️","Send website suggestions, corrections or general inquiries.","General ArubaCam Inquiry"]
+];
+
+$("contactGrid").innerHTML=contactOptions.map(([title,icon,description,subject])=>`
+<article class="card contact-card">
+<div class="icon">${icon}</div>
+<h3>${escapeHTML(title)}</h3>
+<p>${escapeHTML(description)}</p>
+<a class="btn" href="mailto:${email}?subject=${encodeURIComponent(subject)}">Contact Us</a>
+</article>`).join("");
+
+const legal={
+privacy:`
+<h2>Privacy Policy</h2>
+<p>ArubaCam.com is an independent informational travel website. No account is required to browse the website.</p>
+<h3>Browser Storage</h3>
+<p>Favorites, itineraries, arrival dates, packing checklists and accessibility preferences may be saved using local browser storage. This information remains on your device unless you choose to share it.</p>
+<h3>Location Information</h3>
+<p>Your location is requested only when you select the My Location feature and grant browser permission. The website uses it to display your position on the map. Location information is not intentionally saved in local storage or transmitted to an ArubaCam.com database. Map providers receive requests for map tiles associated with the area being displayed.</p>
+<h3>Third-Party Services</h3>
+<p>Weather, maps, externally hosted images, software libraries and external links may involve requests to third-party services. Those services may receive technical information such as IP addresses and browser information and are governed by their own privacy policies.</p>
+<h3>Email Communications</h3>
+<p>If you contact ArubaCam.com by email, the information you provide may be used to respond to your inquiry.</p>
+<h3>Clear Local Information</h3>
+<p>You may remove your locally stored ArubaCam.com preferences and trip information using the button below.</p>
+<button class="btn outline" id="clearLocalData">Clear My ArubaCam Data</button>
+<p style="margin-top:20px">Privacy inquiries: <a href="mailto:${email}">${email}</a></p>
+`,
+terms:`
+<h2>Terms of Use</h2>
+<p>ArubaCam.com provides general informational resources for Aruba travel, tourism, public webcams and visitor planning.</p>
+<p>Use of this website is voluntary. ArubaCam.com does not provide travel reservations, transportation, medical services or emergency services directly.</p>
+<p>Business listings and third-party links do not constitute guarantees, recommendations or endorsements of particular providers.</p>
+<p>Users are responsible for confirming prices, reservations, operating hours, travel documents, admission requirements and safety conditions with the appropriate providers.</p>
+<p>External websites are governed by their own terms, privacy policies and service conditions.</p>
+<p>All applicable intellectual property rights remain with their respective owners. Website information may be modified or removed without notice.</p>
+<p>To the extent permitted by applicable law, information is provided without warranties of accuracy, completeness or uninterrupted availability.</p>
+`,
+disclaimer:`
+<h2>Independent Website Disclaimer</h2>
+<p>ArubaCam.com is an independent website and is not affiliated with, sponsored by, endorsed by or operated by the Aruba Tourism Authority, Government of Aruba, Aruba Ports Authority, Aruba Airport Authority, EarthCam, hotels, resorts or other organizations mentioned, unless expressly stated.</p>
+<h3>Webcams</h3>
+<p>ArubaCam.com links to third-party public camera pages and directories. We do not claim ownership of their camera feeds. Camera availability, advertisements, restrictions and streaming quality are controlled by the respective operators.</p>
+<p>Camera illustrations are not live video or verified current images. Directory listings are discovery resources and do not guarantee an operating camera at every named location.</p>
+<h3>Travel Information</h3>
+<p>Weather, maps, business listings, currency calculations, schedules and other travel information may be incomplete, delayed or inaccurate. Confirm important information with official sources before making decisions.</p>
+<h3>Photography</h3>
+<p>Decorative photography is used for general tropical presentation and is not represented as a verified photograph of a specific Aruba location unless identified as such.</p>
+<h3>Intellectual Property</h3>
+<p>Third-party business names, trademarks, images, webcam feeds and other intellectual property remain the property of their respective owners.</p>
+<h3>Corrections</h3>
+<p>For listing corrections, copyright concerns or removal requests, contact <a href="mailto:${email}">${email}</a>.</p>
+`,
+accessibility:`
+<h2>Accessibility</h2>
+<p>ArubaCam.com aims to make island travel information accessible to a wide range of visitors.</p>
+<p>Available features include larger text, high-contrast settings, keyboard navigation, visible focus indicators, labeled forms, responsive layouts and a skip-to-content link.</p>
+<p>Third-party websites, webcam players and mapping services may have different accessibility features.</p>
+<p>If you experience difficulty using ArubaCam.com, please contact <a href="mailto:${email}">${email}</a> and describe the issue.</p>
+`
+};
+
+document.querySelectorAll("[data-legal]").forEach(link=>{
+link.addEventListener("click",event=>{
+event.preventDefault();
+
+$("legalContent").innerHTML=legal[link.dataset.legal];
+
+if(typeof $("legalDialog").showModal==="function"){
+$("legalDialog").showModal();
+}else{
+$("legalDialog").setAttribute("open","");
+}
+
+const clearButton=$("clearLocalData");
+
+if(clearButton){
+clearButton.onclick=()=>{
+if(!confirm("Remove all ArubaCam.com trip plans, favorites and preferences from this browser?"))return;
+
+try{
+Object.keys(localStorage).filter(key=>key.startsWith("arubacam_")).forEach(key=>localStorage.removeItem(key));
+location.reload();
+}catch(e){
+alert("Unable to clear browser storage.");
+}
+};
+}
+});
+});
+
+$("closeDialog").onclick=()=>{
+if(typeof $("legalDialog").close==="function"){
+$("legalDialog").close();
+}else{
+$("legalDialog").removeAttribute("open");
+}
+};
 
 </script>
-
 </body>
 </html>
